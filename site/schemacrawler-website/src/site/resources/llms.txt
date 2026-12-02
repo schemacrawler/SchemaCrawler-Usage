@@ -1,0 +1,41 @@
+# SchemaCrawler
+
+> SchemaCrawler is a free, open source database schema discovery and comprehension tool for any JDBC database. It outputs schema as readable text, HTML, diagrams and Markdown, finds schema design problems with lint, ranks tables by importance, compares schemas, and gives AI agents database schema context without row data.
+
+## Start here
+
+- [Getting Started](https://www.schemacrawler.com/getting-started.html): Install SchemaCrawler and run a first command
+- [Frequently Asked Questions](https://www.schemacrawler.com/faq.html): Common questions answered
+- [How-to](https://www.schemacrawler.com/how-to.html): Recipes for common tasks
+- [Downloads](https://www.schemacrawler.com/downloads.html): Distributions, Docker image and library dependencies
+- [Database System Support](https://www.schemacrawler.com/database-support.html): Supported databases
+
+## AI and documentation
+
+- [AI MCP Server](https://www.schemacrawler.com/mcpserver.html): Give AI agents read-only database schema context
+- [Scribe](https://www.schemacrawler.com/scribe.html): Document a database as Markdown in Google OKF format
+- [Security Considerations](https://www.schemacrawler.com/security-considerations.html): How SchemaCrawler handles credentials and data
+
+## Features
+
+- [Diagramming](https://www.schemacrawler.com/diagramming.html): Generate ER diagrams from any database
+- [Lint](https://www.schemacrawler.com/lint.html): Find schema design problems
+- [Importance](https://www.schemacrawler.com/importance.html): Rank tables and views by graph metrics
+- [Diff](https://www.schemacrawler.com/diff.html): Compare schemas and detect changes
+- [Implicit Associations](https://www.schemacrawler.com/implicit-associations.html): Find foreign keys that are not declared
+- [Offline Snapshots](https://www.schemacrawler.com/offline.html): Work with serialized catalog snapshots
+- [Grep](https://www.schemacrawler.com/schemacrawler-grep.html): Search schema objects with regular expressions
+- [Scripting](https://www.schemacrawler.com/scripting.html): Script against your database in any scripting language
+- [SchemaSpy Adapter](https://www.schemacrawler.com/schemaspy-adapter.html): Use familiar SchemaSpy options
+
+## Programming
+
+- [Programming with SchemaCrawler](https://www.schemacrawler.com/building.html): Use the API and build from source
+- [Code Examples](https://www.schemacrawler.com/code-examples.html): API examples
+- [Plugins](https://www.schemacrawler.com/plugins.html): Extend SchemaCrawler
+
+## Optional
+
+- [Change History](https://www.schemacrawler.com/changes-report.html): Release notes
+- [Docker Image](https://www.schemacrawler.com/docker-image.html): Run SchemaCrawler in a container
+- [Support and Consulting](https://www.schemacrawler.com/consulting.html): Get help

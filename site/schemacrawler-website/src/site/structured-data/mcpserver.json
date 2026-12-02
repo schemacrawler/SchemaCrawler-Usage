@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SchemaCrawler AI MCP Server",
+  "description": "Model Context Protocol (MCP) server that gives AI agents database schema context, without row data, for any JDBC database.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "license": "https://mariadb.com/bsl11/",
+  "codeRepository": "https://github.com/schemacrawler/SchemaCrawler-AI",
+  "url": "https://www.schemacrawler.com/mcpserver.html",
+  "author": {
+    "@type": "Person",
+    "name": "Sualeh Fatehi"
+  }
+}
