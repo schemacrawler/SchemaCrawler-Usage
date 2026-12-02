@@ -74,7 +74,7 @@ SchemaCrawler allows you to override colors assigned to schemas in HTML output a
 
 ## Configuration Via the API
 
-All configuration options available through files can also be set programmatically with the SchemaCrawler API. See the examples in the `schemacrawler-examplecode` folder of the [SchemaCrawler-Usage](https://github.com/schemacrawler/SchemaCrawler-Usage) project.
+All configuration options available through files can also be set programmatically with the SchemaCrawler API. See the examples in the `examples` folder of the [SchemaCrawler-Usage](https://github.com/schemacrawler/SchemaCrawler-Usage) project.
 
 
 ## Lint Configuration
