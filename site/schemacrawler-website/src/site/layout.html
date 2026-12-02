@@ -10,6 +10,7 @@
       <title th:text="${title}">SchemaCrawler</title>
 
       <link rel="canonical" th:href="${canonicalUrl}" />
+      <link rel="alternate" type="text/markdown" th:if="${alternateMarkdown != null}" th:href="${alternateMarkdown}" />
       <link rel="icon" th:href="|${basePath}images/schemacrawler_logo.svg|" sizes="any" type="image/svg+xml">
 
       <meta property="og:title" th:content="${ogTitle}" />

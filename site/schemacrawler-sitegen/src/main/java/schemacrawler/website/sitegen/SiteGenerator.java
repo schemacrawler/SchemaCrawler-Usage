@@ -142,6 +142,7 @@ public class SiteGenerator {
         new TitleAndDescriptionContributor(metadata),
         new CanonicalUrlContributor(options.baseUrl()),
         new OpenGraphContributor(metadata, options.baseUrl()),
+        new AlternateMarkdownLinkContributor(),
         new StructuredDataContributor(structuredData, options.version()));
   }
 
@@ -158,6 +159,7 @@ public class SiteGenerator {
             "Cannot generate page <%s>".formatted(page.relativePath()), e);
       }
     }
+    new SitemapGenerator(options.baseUrl()).write(pages, options.outputDirectory());
     return pages;
   }
 

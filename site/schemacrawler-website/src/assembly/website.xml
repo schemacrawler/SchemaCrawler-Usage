@@ -52,6 +52,13 @@
       </fileset>
     </copy>
 
+    <!-- Markdown sources are published beside the HTML pages -->
+    <copy todir="${website.staging.dir}">
+      <fileset dir="${SchemaCrawler.home}/../../docs">
+        <include name="**/*.md" />
+      </fileset>
+    </copy>
+
     <copy todir="${website.staging.dir}">
       <fileset dir="${website.source.resources.location}">
         <include name="**/*" />

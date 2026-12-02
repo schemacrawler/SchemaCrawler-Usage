@@ -81,6 +81,16 @@ public class PageContributorsTest {
   }
 
   @Test
+  public void alternateMarkdownLinkIsTheSourceFileName() {
+    final Page nested = new Page("examples/diagram.md", Path.of("examples/diagram.md"));
+    final PageModel model = model(nested);
+
+    new AlternateMarkdownLinkContributor().contribute(nested, model);
+
+    assertThat(model.get("alternateMarkdown"), is("diagram.md"));
+  }
+
+  @Test
   public void structuredDataVersionIsTheBuildVersion() throws IOException {
     Files.writeString(
         tempDirectory.resolve("mcpserver.json"),

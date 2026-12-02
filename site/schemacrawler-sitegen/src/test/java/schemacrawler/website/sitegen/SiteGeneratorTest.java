@@ -96,6 +96,19 @@ public class SiteGeneratorTest {
   }
 
   @Test
+  public void sitemapListsExactlyTheGeneratedPages() throws IOException {
+    final int result = run(sourceDirectory.toString(), "--output", outputDirectory.toString());
+    assertThat(result, is(0));
+
+    final String sitemap = Files.readString(outputDirectory.resolve("sitemap.xml"), UTF_8);
+    assertThat(sitemap, containsString("<loc>https://www.schemacrawler.com/</loc>"));
+    assertThat(
+        sitemap,
+        containsString("<loc>https://www.schemacrawler.com/examples/examples-index.html</loc>"));
+    assertThat(sitemap.split("<loc>", -1).length - 1, is(2));
+  }
+
+  @Test
   public void unreadableSourceNamesTheFile() throws IOException {
     // Invalid UTF-8 cannot be read as text
     Files.write(sourceDirectory.resolve("broken.md"), new byte[] {(byte) 0xC3, (byte) 0x28});

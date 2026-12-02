@@ -76,6 +76,14 @@ jobs:
           --no-external || true
         cat /tmp/link-report.md >> "$GITHUB_STEP_SUMMARY"
 
+# CHECK DISCOVERABILITY (fails the job; not allowed to be ignored)
+    - id: check-site
+      name: Check titles, canonicals, sitemap, llms.txt and structured data
+      shell: bash
+      run: |
+        python .github/scripts/test_check_site.py
+        python .github/scripts/check_site.py           --root ./site/schemacrawler-website/target/_website
+
 # UPLOAD WEBSITE (only on tags or manual dispatch)
     - id: configure-pages
       name: Setup Pages
@@ -104,4 +112,24 @@ jobs:
     - id: deploy-pages
       name: Deploy to GitHub Pages
       uses: actions/deploy-pages@v5
+
+    - id: checkout-scripts
+      name: Check out the check scripts
+      uses: actions/checkout@v5
+      with:
+        sparse-checkout: .github/scripts
+
+    - id: smoke-test
+      name: Smoke test the deployed website
+      shell: bash
+      run: |
+        # Pages can take a moment to serve the new deployment, so retry before failing
+        for attempt in 1 2 3 4 5; do
+          if python .github/scripts/check_site.py --smoke "https://www.schemacrawler.com"; then
+            exit 0
+          fi
+          echo "Smoke test attempt $attempt failed"
+          sleep 20
+        done
+        exit 1
 
