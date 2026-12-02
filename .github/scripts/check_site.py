@@ -31,7 +31,9 @@ SMOKE_PATHS = (
     "llms.txt",
     "mcpserver.html",
     "importance.html",
+    "_pagefind/pagefind.js",
 )
+SEARCH_INDEX_ENTRY_POINT = "_pagefind/pagefind.js"
 PRODUCT_PAGES = ("index.html", "mcpserver.html", "scribe.html")
 SITEMAP_NAMESPACE = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 LLMS_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)\s]+)\)")
@@ -203,6 +205,12 @@ def check_llms_txt(root: pathlib.Path, base_url: str) -> List[str]:
     return problems
 
 
+def check_search_index(root: pathlib.Path) -> List[str]:
+    if not (root / SEARCH_INDEX_ENTRY_POINT).is_file():
+        return [f"{SEARCH_INDEX_ENTRY_POINT}: search index is missing (run Pagefind on the site)"]
+    return []
+
+
 def check_site(root: pathlib.Path, base_url: str) -> List[str]:
     if not root.is_dir():
         return [f"{root}: site directory does not exist"]
@@ -215,6 +223,7 @@ def check_site(root: pathlib.Path, base_url: str) -> List[str]:
         + check_product_structured_data(root)
         + check_sitemap(root, base_url)
         + check_llms_txt(root, base_url)
+        + check_search_index(root)
     )
 
 

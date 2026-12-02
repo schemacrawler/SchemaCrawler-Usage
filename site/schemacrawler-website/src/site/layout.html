@@ -33,13 +33,16 @@
 
       <script type="application/ld+json" th:if="${structuredData != null}" th:utext="${structuredData}"></script>
       <!-- End SEO -->
-      <!-- Bootstrap 5.3.7 -->
+      <!-- Bootstrap 5.3.9 -->
       <link
         rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
-        integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
         crossorigin="anonymous">
       <!-- End Bootstrap -->
+      <!-- Pagefind search -->
+      <link rel="stylesheet" href="/_pagefind/pagefind-ui.css">
+      <!-- End Pagefind search -->
       <!-- Lightbox2 -->
       <link
         rel="stylesheet"
@@ -50,10 +53,10 @@
    </head>
    <body>
 
-      <!-- Bootstrap 5.3.7 -->
+      <!-- Bootstrap 5.3.9 -->
       <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous">
       </script>
       <!-- End Bootstrap -->
@@ -144,6 +147,8 @@
                  </div>
               </li>
            </ul>
+           <!-- Search (Pagefind; the index is built after the site is generated) -->
+           <div id="search" class="ms-auto"></div>
         </div>
         </nav>
 
@@ -158,7 +163,7 @@
      </header>
 
      <main>
-        <div id="page-content" class="container-fluid">
+        <div id="page-content" class="container-fluid" data-pagefind-body>
 
 <!-- PAGE CONTENT -- START -->
 <th:block th:utext="${body}"></th:block>
@@ -203,5 +208,13 @@
             </div>
           </div>
       </footer>
+      <!-- Pagefind search -->
+      <script src="/_pagefind/pagefind-ui.js"></script>
+      <script>
+        window.addEventListener("DOMContentLoaded", function () {
+          new PagefindUI({ element: "#search", showSubResults: true });
+        });
+      </script>
+      <!-- End Pagefind search -->
    </body>
 </html>

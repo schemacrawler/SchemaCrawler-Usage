@@ -64,6 +64,13 @@ jobs:
           -f examples/pom.xml \
           clean test
 
+# BUILD SEARCH INDEX (Pagefind indexes the generated HTML; the version is pinned)
+    - id: build-search-index
+      name: Build search index
+      shell: bash
+      run: |
+        npx --yes pagefind@1.6.0 --site site/schemacrawler-website/target/_website --output-subdir _pagefind
+
 # CHECK LINKS
     - id: check-links
       name: Check links in generated website

@@ -16,7 +16,7 @@ import org.junit.jupiter.api.Test;
 
 public class MarkdownRendererTest {
 
-  private final MarkdownRenderer renderer = new FlexmarkMarkdownRenderer();
+  private final MarkdownRenderer renderer = new CommonmarkMarkdownRenderer();
 
   @Test
   public void relativeMarkdownLinkWithFragment() {
@@ -62,5 +62,27 @@ public class MarkdownRendererTest {
     assertThat(html, containsString("<a href=\"https://www.schemacrawler.com\">"));
     assertThat(html, containsString("&ndash;"));
     assertThat(html, containsString("&ldquo;quoted&rdquo;"));
+  }
+
+  @Test
+  public void headingIdsFollowTheEarlierRules() {
+    final String html = renderer.render("# A - B_c: D.E\n\n## Same\n\n## Same\n");
+    assertThat(html, containsString("id=\"a-b-c-de\""));
+    assertThat(html, containsString("id=\"same\""));
+    assertThat(html, containsString("id=\"same-1\""));
+  }
+
+  @Test
+  public void inlineTagAtLineStartStaysInAParagraph() {
+    final String html = renderer.render("<a href=\"x.html\"><img src=\"y.png\" /></a>\n");
+    assertThat(html, containsString("<p><a href=\"x.html\">"));
+  }
+
+  @Test
+  public void quotesAroundLinksAndLoneQuotes() {
+    final String html =
+        renderer.render("[Adrien](https://x.org)'s talk, \"\" and a \"lone , one");
+    assertThat(html, containsString("</a>&rsquo;s talk"));
+    assertThat(html, containsString("&quot;&quot;"));
   }
 }

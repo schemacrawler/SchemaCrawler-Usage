@@ -52,6 +52,7 @@ def good_tree(root: pathlib.Path) -> None:
         f"<url><loc>{BASE}/examples/demo.html</loc></url>"
         f"<url><loc>{BASE}/mcpserver.html</loc></url><url><loc>{BASE}/scribe.html</loc></url></urlset>",
     )
+    write(root, "_pagefind/pagefind.js", "// index")
     write(root, "llms.txt", f"# Site\n\n- [FAQ]({BASE}/faq.html): questions\n- [Ext](https://other.org/x)\n")
 
 
@@ -117,6 +118,12 @@ class CheckSiteTest(unittest.TestCase):
         self.assertEqual(
             self.problems(), ["scribe.html: page has no SoftwareApplication structured data"]
         )
+
+    def test_missing_search_index(self) -> None:
+        (self.root / "_pagefind" / "pagefind.js").unlink()
+        problems = self.problems()
+        self.assertEqual(len(problems), 1)
+        self.assertIn("search index is missing", problems[0])
 
     def test_main_exit_codes(self) -> None:
         with contextlib.redirect_stdout(io.StringIO()):

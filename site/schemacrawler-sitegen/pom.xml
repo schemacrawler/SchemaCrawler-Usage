@@ -14,36 +14,26 @@
   <name>SchemaCrawler Site Generator</name>
 
   <properties>
-    <flexmark.version>0.64.8</flexmark.version>
+    <commonmark.version>0.33.0</commonmark.version>
     <thymeleaf.version>3.1.7.RELEASE</thymeleaf.version>
   </properties>
 
   <dependencies>
 
     <dependency>
-      <groupId>com.vladsch.flexmark</groupId>
-      <artifactId>flexmark</artifactId>
-      <version>${flexmark.version}</version>
+      <groupId>org.commonmark</groupId>
+      <artifactId>commonmark</artifactId>
+      <version>${commonmark.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.vladsch.flexmark</groupId>
-      <artifactId>flexmark-ext-tables</artifactId>
-      <version>${flexmark.version}</version>
+      <groupId>org.commonmark</groupId>
+      <artifactId>commonmark-ext-gfm-tables</artifactId>
+      <version>${commonmark.version}</version>
     </dependency>
     <dependency>
-      <groupId>com.vladsch.flexmark</groupId>
-      <artifactId>flexmark-ext-anchorlink</artifactId>
-      <version>${flexmark.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.vladsch.flexmark</groupId>
-      <artifactId>flexmark-ext-autolink</artifactId>
-      <version>${flexmark.version}</version>
-    </dependency>
-    <dependency>
-      <groupId>com.vladsch.flexmark</groupId>
-      <artifactId>flexmark-ext-typographic</artifactId>
-      <version>${flexmark.version}</version>
+      <groupId>org.commonmark</groupId>
+      <artifactId>commonmark-ext-autolink</artifactId>
+      <version>${commonmark.version}</version>
     </dependency>
     <dependency>
       <groupId>org.thymeleaf</groupId>

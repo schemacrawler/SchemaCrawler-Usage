@@ -122,7 +122,7 @@ public class SiteGenerator {
 
   SiteGenerator(final Options options) {
     this.options = options;
-    markdownRenderer = new FlexmarkMarkdownRenderer();
+    markdownRenderer = new CommonmarkMarkdownRenderer();
     layoutRenderer =
         options.layoutDirectory() == null
             ? new LayoutRenderer()
