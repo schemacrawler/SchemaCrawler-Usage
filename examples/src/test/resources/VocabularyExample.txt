@@ -1,0 +1,4 @@
+vocabulary
+- trusted: false
+- terms
+  - table (from 5 objects)

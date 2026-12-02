@@ -46,6 +46,10 @@
       <groupId>us.fatehi</groupId>
       <artifactId>schemacrawler-text</artifactId>
     </dependency>
+    <dependency>
+      <groupId>us.fatehi</groupId>
+      <artifactId>schemacrawler-importance</artifactId>
+    </dependency>
 
 
     <dependency>
