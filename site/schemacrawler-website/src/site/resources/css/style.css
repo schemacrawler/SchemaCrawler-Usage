@@ -58,32 +58,3 @@ a:visited { text-decoration: none; }
   box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
   outline: 0;
 }
-
-/* Search results open as a dropdown under the box, like a Bootstrap dropdown menu */
-#search {
-  position: relative;
-  width: 20rem;
-  max-width: 100%;
-}
-
-#search .pagefind-ui__drawer {
-  position: absolute;
-  top: 100%;
-  right: 0;
-  z-index: 1000;
-  box-sizing: border-box;
-  width: min(40rem, 90vw);
-  max-height: 70vh;
-  margin-top: 0.125rem;
-  padding: 1rem;
-  overflow-y: auto;
-  background: var(--bs-body-bg);
-  border: var(--bs-border-width) solid var(--bs-border-color-translucent);
-  border-radius: var(--bs-border-radius);
-  box-shadow: var(--bs-box-shadow);
-}
-
-/* Closed with Escape or a click elsewhere; typing or focusing the box opens it again */
-#search.search-closed .pagefind-ui__drawer {
-  display: none;
-}

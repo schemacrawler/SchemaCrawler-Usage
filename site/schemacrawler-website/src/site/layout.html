@@ -147,8 +147,6 @@
                  </div>
               </li>
            </ul>
-           <!-- Search (Pagefind; the index is built after the site is generated) -->
-           <div id="search" class="ms-auto"></div>
         </div>
         </nav>
 
@@ -157,6 +155,15 @@
             <img class="img-fluid float-start pe-3" style="width: 7.0rem" th:src="|${basePath}images/schemacrawler_logo.svg|" alt="Schemacrawler logo" />
             <p class="display-4">SchemaCrawler</p>
             <p class="lead">Free database schema discovery and comprehension tool</p>
+          </div>
+        </div>
+
+        <!-- Search (Pagefind; the index is built after the site is generated) -->
+        <div class="container-fluid mb-3">
+          <div class="row justify-content-end">
+            <div class="col-12 col-md-8 col-lg-6">
+              <div id="search"></div>
+            </div>
           </div>
         </div>
 
@@ -213,25 +220,6 @@
       <script>
         window.addEventListener("DOMContentLoaded", function () {
           new PagefindUI({ element: "#search", showSubResults: false, showImages: false });
-
-          // Results are a dropdown: Escape or a click elsewhere closes it, typing opens it again
-          var search = document.getElementById("search");
-          document.addEventListener("click", function (event) {
-            if (!search.contains(event.target)) {
-              search.classList.add("search-closed");
-            }
-          });
-          document.addEventListener("keydown", function (event) {
-            if (event.key === "Escape") {
-              search.classList.add("search-closed");
-            }
-          });
-          search.addEventListener("focusin", function () {
-            search.classList.remove("search-closed");
-          });
-          search.addEventListener("input", function () {
-            search.classList.remove("search-closed");
-          });
         });
       </script>
       <!-- End Pagefind search -->
