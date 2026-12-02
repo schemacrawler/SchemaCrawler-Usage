@@ -53,40 +53,6 @@ public class PageMetadata {
     return new PageMetadata(overrides);
   }
 
-  private final Properties overrides;
-
-  public PageMetadata(final Properties overrides) {
-    this.overrides = requireNonNull(overrides, "Page metadata overrides are not provided");
-  }
-
-  public String title(final Page page, final String bodyHtml) {
-    requireNonNull(page, "Page is not provided");
-    requireNonNull(bodyHtml, "Page body HTML is not provided");
-    final String override = overrides.getProperty(page.slug() + ".title");
-    if (override != null) {
-      return override.strip();
-    }
-    final String heading = firstMatchText(HEADING, bodyHtml);
-    if (heading.isEmpty()) {
-      return DEFAULT_TITLE;
-    }
-    return heading + TITLE_SUFFIX;
-  }
-
-  public String description(final Page page, final String bodyHtml) {
-    requireNonNull(page, "Page is not provided");
-    requireNonNull(bodyHtml, "Page body HTML is not provided");
-    final String override = overrides.getProperty(page.slug() + ".description");
-    if (override != null) {
-      return override.strip();
-    }
-    final String paragraph = firstMatchText(PARAGRAPH, bodyHtml);
-    if (paragraph.isEmpty()) {
-      return DEFAULT_DESCRIPTION;
-    }
-    return truncate(paragraph);
-  }
-
   private static String firstMatchText(final Pattern pattern, final String html) {
     final Matcher matcher = pattern.matcher(html);
     if (!matcher.find()) {
@@ -103,5 +69,39 @@ public class PageMetadata {
     final int lastSpace = text.lastIndexOf(' ', MAX_DESCRIPTION_LENGTH - 1);
     final int end = lastSpace > 0 ? lastSpace : MAX_DESCRIPTION_LENGTH - 1;
     return text.substring(0, end).replaceAll("[\\s.,;:]+$", "") + "…";
+  }
+
+  private final Properties overrides;
+
+  public PageMetadata(final Properties overrides) {
+    this.overrides = requireNonNull(overrides, "Page metadata overrides are not provided");
+  }
+
+  public String description(final Page page, final String bodyHtml) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(bodyHtml, "Page body HTML is not provided");
+    final String override = overrides.getProperty(page.slug() + ".description");
+    if (override != null) {
+      return override.strip();
+    }
+    final String paragraph = firstMatchText(PARAGRAPH, bodyHtml);
+    if (paragraph.isEmpty()) {
+      return DEFAULT_DESCRIPTION;
+    }
+    return truncate(paragraph);
+  }
+
+  public String title(final Page page, final String bodyHtml) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(bodyHtml, "Page body HTML is not provided");
+    final String override = overrides.getProperty(page.slug() + ".title");
+    if (override != null) {
+      return override.strip();
+    }
+    final String heading = firstMatchText(HEADING, bodyHtml);
+    if (heading.isEmpty()) {
+      return DEFAULT_TITLE;
+    }
+    return heading + TITLE_SUFFIX;
   }
 }

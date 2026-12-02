@@ -51,7 +51,7 @@ public record Page(String relativePath, Path source) {
     requireNonNull(baseUrl, "Base URL is not provided");
     final String base =
         baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
-    if (slug().equals("index")) {
+    if ("index".equals(slug())) {
       return base + "/";
     }
     return base + "/" + outputPath();

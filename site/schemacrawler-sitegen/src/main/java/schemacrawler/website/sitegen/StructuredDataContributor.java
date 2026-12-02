@@ -56,7 +56,7 @@ public class StructuredDataContributor implements PageContributor {
     }
     try {
       final JsonNode data = mapper.readTree(Files.readString(file, UTF_8));
-      if (data instanceof ObjectNode object
+      if (data instanceof final ObjectNode object
           && SOFTWARE_APPLICATION.equals(object.path("@type").asString())) {
         object.put("softwareVersion", version);
       }
