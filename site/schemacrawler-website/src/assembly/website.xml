@@ -22,7 +22,7 @@
   <target name="stage-site-markdown"
           description="Stage site Markdown, and generate Markdown content">
     <copy todir="${schemacrawler-website.target}/site-markdown">
-      <fileset dir="${SchemaCrawler.home}/../website"/>
+      <fileset dir="${SchemaCrawler.home}/../../docs"/>
     </copy>
   </target>
 
@@ -65,7 +65,7 @@
     </copy>
 
     <copy todir="${website.staging.dir}/images">
-      <fileset dir="${SchemaCrawler.home}/../logos">
+      <fileset dir="${SchemaCrawler.home}/../../logos">
         <include name="**/*" />
       </fileset>
     </copy>
