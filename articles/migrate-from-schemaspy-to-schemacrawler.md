@@ -9,7 +9,7 @@ cover_image:
 
 If you already use SchemaSpy to document a database, moving to SchemaCrawler does not have to mean replacing every script at once.
 
-The latest SchemaCrawler release includes a SchemaSpy-compatible shim. It accepts common SchemaSpy command-line arguments, connects to the database, and runs SchemaCrawler Scribe to produce documentation in Google Open Knowledge Format (OKF).
+The latest SchemaCrawler release includes a SchemaSpy-compatible shim. It accepts common SchemaSpy command-line arguments, connects to the database, and runs SchemaCrawler Scribe to produce documentation in Google Open Knowledge Format (OKF) v0.3.
 
 That gives you a gradual migration path: keep the command-line shape your team knows, while changing the output from a generated website bundle to a set of Markdown files that can live in Git.
 
@@ -213,4 +213,4 @@ SchemaSpy and SchemaCrawler both work with relational database metadata over JDB
 - [SchemaCrawler](https://www.schemacrawler.com/)
 - [SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html)
 - [SchemaSpy Adapter](https://www.schemacrawler.com/schemaspy-adapter.html)
-- [Google Open Knowledge Format specification](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md)
+- [Google Open Knowledge Format v0.3 specification](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)

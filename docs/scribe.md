@@ -2,16 +2,16 @@
 
 SchemaCrawler Scribe helps you turn database structure into documentation that is easy to read and easy to share.
 
-SchemaCrawler Scribe generates documentation in [Google OKF format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/d44368c15e38e7c92481c5992e4f9b5b421a801d/okf/SPEC.md), so your schema knowledge lives in plain text files rather than in a locked-in format. 
+SchemaCrawler Scribe generates documentation in [Google OKF v0.3 format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md), so your schema knowledge lives in plain text files rather than in a locked-in format. 
 
-Google OKF is lightweight and portable. It uses Markdown with YAML front matter, so people can read it in tools they already use, such as Visual Studio Code, while AI systems can still parse it cleanly. That makes it a good fit for teams that want documentation that is both human-friendly and machine-friendly. Because the output is plain text, you can store it in Git, review changes in pull requests, and keep it under version control like any other project asset.
+Google OKF v0.3 is lightweight and portable. It uses Markdown with YAML front matter, so people can read it in tools they already use, such as Visual Studio Code, while AI systems can still parse it cleanly. That makes it a good fit for teams that want documentation that is both human-friendly and machine-friendly. Because the output is plain text, you can store it in Git, review changes in pull requests, and keep it under version control like any other project asset.
 
 SchemaCrawler Scribe is useful when you want database documentation that stays close to the data model. Instead of maintaining separate documentation by hand, you can generate a structured documentation tree that reflects tables, relationships, and other database concepts in a format that is simple to browse and update.
 
 ## Benefits
 
-- **[SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html)** produces clean, navigable Markdown documentation from live database metadata, packaged as a [Google OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) bundle.
-**[Google OKF](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/main/okf/SPEC.md) output** is cross‑linked Markdown with YAML frontmatter, readable by humans as well as AI agents, making the schema navigable as a knowledge graph and fully diff‑friendly in Git.
+- **[SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html)** produces clean, navigable Markdown documentation from live database metadata, packaged as a [Google OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) bundle.
+**[Google OKF v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md) output** is cross‑linked Markdown with YAML frontmatter, readable by humans as well as AI agents, making the schema navigable as a knowledge graph and fully diff‑friendly in Git.
 - **Supports all major relational databases** including PostgreSQL, MySQL, MariaDB, Oracle, Microsoft SQL Server, IBM DB2, Snowflake, SQLite, and more.
 - **[GitHub Docs frontmatter](https://docs.github.com/en/contributing/writing-for-github-docs/using-yaml-frontmatter)** is included in every generated page, allowing the OKF bundle to be turned into a full website using standard static‑site tools like Hugo or Jekyll on GitHub Pages.
 - **Cross‑linked schema navigation**: tables, columns, routines, and foreign keys become Markdown links, with auto‑generated directory indexes for easy browsing.

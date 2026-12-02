@@ -2,7 +2,7 @@
 
 If your database documentation is always behind production, this is for you.
 
-**SchemaCrawler Scribe** generates structured database documentation directly from live schema metadata, using **[Google Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/d44368c15e38e7c92481c5992e4f9b5b421a801d/okf/SPEC.md)**.
+**SchemaCrawler Scribe** generates structured database documentation directly from live schema metadata, using **[Google Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)**.
 
 The result is documentation that works for both developers and AI agents, without creating a second documentation workflow.
 
@@ -34,7 +34,7 @@ This turns documentation into part of your engineering workflow, not a side task
 
 ## Why Google OKF is a Strong Format for Database Docs
 
-SchemaCrawler Scribe outputs in [Google Open Knowledge Format (OKF)](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/d44368c15e38e7c92481c5992e4f9b5b421a801d/okf/SPEC.md), which gives you one format that serves multiple use cases:
+SchemaCrawler Scribe outputs in [Google Open Knowledge Format (OKF) v0.3](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md), which gives you one format that serves multiple use cases:
 
 - **Human-friendly**: Markdown pages are readable in editors, code review tools, and docs portals
 - **AI-friendly**: structured sections and metadata make extraction and grounding more reliable
