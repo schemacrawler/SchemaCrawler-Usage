@@ -159,11 +159,9 @@
         </div>
 
         <!-- Search (Pagefind; the index is built after the site is generated) -->
-        <div class="container-fluid mb-3">
-          <div class="row justify-content-end">
-            <div class="col-12 col-md-8 col-lg-6">
-              <div id="search"></div>
-            </div>
+        <div class="row g-0 justify-content-end mb-3">
+          <div class="col-12 col-md-8 col-lg-6">
+            <div id="search"></div>
           </div>
         </div>
 
@@ -219,7 +217,7 @@
       <script src="/_pagefind/pagefind-ui.js"></script>
       <script>
         window.addEventListener("DOMContentLoaded", function () {
-          new PagefindUI({ element: "#search", showSubResults: false, showImages: false });
+          new PagefindUI({ element: "#search", showSubResults: false, showImages: false, resetStyles: false });
         });
       </script>
       <!-- End Pagefind search -->

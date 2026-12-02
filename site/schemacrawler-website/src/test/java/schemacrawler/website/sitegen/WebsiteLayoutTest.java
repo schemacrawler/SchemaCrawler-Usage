@@ -105,8 +105,12 @@ public class WebsiteLayoutTest {
       assertThat(
           "Search is right-aligned in its own row",
           html.substring(jumbotron, search),
-          containsString("row justify-content-end"));
-      assertThat(html, not(containsString("search-closed")));
+          containsString("row g-0 justify-content-end"));
+      assertThat(html, containsString("resetStyles: false"));
+      assertThat(
+          "No gutter, so the right edge lines up with the jumbotron",
+          html.substring(jumbotron, search),
+          not(containsString("container-fluid mb-3")));
     }
   }
 
