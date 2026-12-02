@@ -213,6 +213,25 @@
       <script>
         window.addEventListener("DOMContentLoaded", function () {
           new PagefindUI({ element: "#search", showSubResults: true });
+
+          // Results are a dropdown: Escape or a click elsewhere closes it, typing opens it again
+          var search = document.getElementById("search");
+          document.addEventListener("click", function (event) {
+            if (!search.contains(event.target)) {
+              search.classList.add("search-closed");
+            }
+          });
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") {
+              search.classList.add("search-closed");
+            }
+          });
+          search.addEventListener("focusin", function () {
+            search.classList.remove("search-closed");
+          });
+          search.addEventListener("input", function () {
+            search.classList.remove("search-closed");
+          });
         });
       </script>
       <!-- End Pagefind search -->
