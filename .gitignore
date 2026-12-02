@@ -1,8 +1,8 @@
 **/graphify-out
 **/*.pyc
 DEPLOYMENT.md
-**/schemacrawler-examplecode/src/main/java/Issue166.java
-**/schemacrawler-examplecode/src/main/java/Issue167.java
+**/examples/src/main/java/Issue166.java
+**/examples/src/main/java/Issue167.java
 
 # Exclude exploration artifacts
 explore-adventureworks/*.pdf

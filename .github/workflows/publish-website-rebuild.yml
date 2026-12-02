@@ -64,6 +64,18 @@ jobs:
         mvn \
           --no-transfer-progress \
           --batch-mode \
+          -f site/pom.xml \
+          clean test
+
+    - id: build-examples
+      name: Build example code
+      shell: bash
+      run: |
+        # Build example code, to make sure it still compiles and passes
+        mvn \
+          --no-transfer-progress \
+          --batch-mode \
+          -f examples/pom.xml \
           clean test
 
 # CHECK LINKS
@@ -73,7 +85,7 @@ jobs:
       run: |
         python .github/scripts/check_links.py \
           --html \
-          --root ./schemacrawler-website/target/_website \
+          --root ./site/schemacrawler-website/target/_website \
           --report /tmp/link-report.md \
           --no-external || true
         cat /tmp/link-report.md >> "$GITHUB_STEP_SUMMARY"
@@ -89,7 +101,7 @@ jobs:
       if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
       uses: actions/upload-pages-artifact@v5
       with:
-        path: ./schemacrawler-website/target/_website
+        path: ./site/schemacrawler-website/target/_website
 
 
   deploy:

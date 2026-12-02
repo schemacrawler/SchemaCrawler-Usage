@@ -9,12 +9,11 @@
     <version>18.0.4</version>
     <relativePath/>
   </parent>
-  <artifactId>schemacrawler-usage</artifactId>
+  <artifactId>schemacrawler-site</artifactId>
   <packaging>pom</packaging>
-  <name>SchemaCrawler Usage</name>
+  <name>SchemaCrawler Site</name>
 
   <modules>
-    <module>schemacrawler-examplecode</module>
     <module>schemacrawler-website</module>
   </modules>
 

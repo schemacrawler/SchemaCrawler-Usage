@@ -70,7 +70,7 @@ You can write templates to generate SQL scripts or any other text output.
 However, you will need to download the templating engine separately, since these are
 not part of the SchemaCrawler download.
 
-SchemaCrawler can also generate structured database documentation in [Google OKF format](https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/d44368c15e38e7c92481c5992e4f9b5b421a801d/okf/SPEC.md)
+SchemaCrawler can also generate structured database documentation in [Google OKF v0.3 format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)
 using [SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html).
 
 Explore the SchemaCrawler command-line with a [live online tutorial](https://killercoda.com/schemacrawler). 

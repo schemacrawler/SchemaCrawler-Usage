@@ -20,4 +20,13 @@
 
 SchemaCrawler is a free database schema discovery and comprehension tool. SchemaCrawler has a good mix of useful features for data governance. You can [search for database schema objects](https://www.schemacrawler.com/schemacrawler-grep.html) using regular expressions, and output the schema and data in a readable text format.
 
-This repository contains the SchemaCrawler website source, comprehensive documentation, usage examples, and Docker Compose configurations.
+## What is in this repository
+
+| Folder | What you will find |
+|---|---|
+| [docs](docs) | The SchemaCrawler documentation, in Markdown. This is also the source of the [SchemaCrawler website](https://www.schemacrawler.com/). |
+| [articles](articles) | Step-by-step articles on documenting, diagramming and diffing your database. |
+| [examples](examples) | Java example code that uses the SchemaCrawler API. It is a Maven project, so you can build and run it. |
+| [docker-compose](docker-compose) | Docker Compose files to try SchemaCrawler against a range of databases. |
+| [logos](logos) | SchemaCrawler logos. |
+| [site](site) | For contributors: the Maven modules that build the website from `docs`. |
