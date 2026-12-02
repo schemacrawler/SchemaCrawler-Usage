@@ -212,7 +212,7 @@
       <script src="/_pagefind/pagefind-ui.js"></script>
       <script>
         window.addEventListener("DOMContentLoaded", function () {
-          new PagefindUI({ element: "#search", showSubResults: true });
+          new PagefindUI({ element: "#search", showSubResults: false, showImages: false });
 
           // Results are a dropdown: Escape or a click elsewhere closes it, typing opens it again
           var search = document.getElementById("search");
