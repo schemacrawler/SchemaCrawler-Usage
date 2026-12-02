@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SchemaCrawler Scribe",
+  "description": "Generates readable Markdown documentation of a database in Google OKF v0.3 format, from live database metadata.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Any",
+  "license": "https://www.eclipse.org/legal/epl-2.0/",
+  "codeRepository": "https://github.com/schemacrawler/SchemaCrawler",
+  "url": "https://www.schemacrawler.com/scribe.html",
+  "author": {
+    "@type": "Person",
+    "name": "Sualeh Fatehi"
+  }
+}

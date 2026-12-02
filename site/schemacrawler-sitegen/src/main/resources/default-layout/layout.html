@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8">
+    <title th:text="${title}">Test layout</title>
+    <link rel="stylesheet" th:href="|${basePath}css/style.css|">
+  </head>
+  <body>
+    <nav>
+      <a th:href="|${basePath}index.html|">Home</a>
+      <a th:href="|${basePath}examples/examples-index.html|">Examples</a>
+    </nav>
+    <main>
+<!-- PAGE CONTENT -- START -->
+<th:block th:utext="${body}"></th:block>
+<!-- PAGE CONTENT -- END -->
+    </main>
+    <footer><span th:text="|Version ${version}|">Version</span></footer>
+  </body>
+</html>

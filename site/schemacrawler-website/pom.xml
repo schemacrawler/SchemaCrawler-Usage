@@ -32,6 +32,13 @@
 
     <dependency>
       <groupId>us.fatehi</groupId>
+      <artifactId>schemacrawler-sitegen</artifactId>
+      <version>${project.version}</version>
+      <scope>test</scope>
+    </dependency>
+
+    <dependency>
+      <groupId>us.fatehi</groupId>
       <artifactId>schemacrawler-commandline</artifactId>
       <scope>test</scope>
     </dependency>
@@ -90,11 +97,6 @@
             </dependency>
           </dependencies>
         </plugin>
-        <plugin>
-          <groupId>com.ruleoftech</groupId>
-          <artifactId>markdown-page-generator-plugin</artifactId>
-          <version>2.4.2</version>
-        </plugin>
       </plugins>
     </pluginManagement>
     <plugins>
@@ -136,37 +138,33 @@
         </executions>
       </plugin>
       <plugin>
-        <groupId>com.ruleoftech</groupId>
-        <artifactId>markdown-page-generator-plugin</artifactId>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.7.0</version>
         <executions>
           <execution>
-            <id>website</id>
+            <id>generate-site</id>
             <phase>test</phase>
             <goals>
-              <goal>generate</goal>
+              <goal>exec</goal>
             </goals>
             <configuration>
-              <headerHtmlFile>${project.basedir}/src/site/header.include</headerHtmlFile>
-              <footerHtmlFile>${project.basedir}/src/site/footer.include</footerHtmlFile>
-              <pegdownExtensions>SMARTYPANTS,FENCED_CODE_BLOCKS,AUTOLINKS,EXTANCHORLINKS,TABLES</pegdownExtensions>
-              <recursiveInput>false</recursiveInput>
-              <inputDirectory>${project.basedir}/target/site-markdown</inputDirectory>
-              <outputDirectory>${project.basedir}/target/_website</outputDirectory>
-            </configuration>
-          </execution>
-          <execution>
-            <id>website-examples</id>
-            <phase>test</phase>
-            <goals>
-              <goal>generate</goal>
-            </goals>
-            <configuration>
-              <headerHtmlFile>${project.basedir}/src/site/header-examples.include</headerHtmlFile>
-              <footerHtmlFile>${project.basedir}/src/site/footer.include</footerHtmlFile>
-              <pegdownExtensions>SMARTYPANTS,FENCED_CODE_BLOCKS,AUTOLINKS,EXTANCHORLINKS,TABLES</pegdownExtensions>
-              <recursiveInput>false</recursiveInput>
-              <inputDirectory>${project.basedir}/target/site-markdown/examples</inputDirectory>
-              <outputDirectory>${project.basedir}/target/_website/examples</outputDirectory>
+              <executable>java</executable>
+              <classpathScope>test</classpathScope>
+              <arguments>
+                <argument>-classpath</argument>
+                <classpath/>
+                <argument>schemacrawler.website.sitegen.SiteGenerator</argument>
+                <argument>${project.build.directory}/site-markdown</argument>
+                <argument>--output</argument>
+                <argument>${project.build.directory}/_website</argument>
+                <argument>--layout</argument>
+                <argument>${project.basedir}/src/site</argument>
+                <argument>--metadata</argument>
+                <argument>${project.basedir}/src/site/page-metadata.properties</argument>
+                <argument>--version</argument>
+                <argument>${project.version}</argument>
+              </arguments>
             </configuration>
           </execution>
         </executions>
