@@ -9,6 +9,7 @@
 package schemacrawler.website.sitegen;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.requireNonNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -39,11 +40,13 @@ public class StructuredDataContributor implements PageContributor {
    */
   public StructuredDataContributor(final Path structuredDataDirectory, final String version) {
     this.structuredDataDirectory = structuredDataDirectory;
-    this.version = version;
+    this.version = requireNonNull(version, "Project version is not provided");
   }
 
   @Override
   public void contribute(final Page page, final PageModel model) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(model, "Page model is not provided");
     if (structuredDataDirectory == null) {
       return;
     }

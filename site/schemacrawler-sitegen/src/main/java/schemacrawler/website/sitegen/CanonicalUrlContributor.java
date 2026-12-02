@@ -8,17 +8,21 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 /** Supplies the canonical URL, which is the page's own public URL. */
 public class CanonicalUrlContributor implements PageContributor {
 
   private final String baseUrl;
 
   public CanonicalUrlContributor(final String baseUrl) {
-    this.baseUrl = baseUrl;
+    this.baseUrl = requireNonNull(baseUrl, "Base URL is not provided");
   }
 
   @Override
   public void contribute(final Page page, final PageModel model) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(model, "Page model is not provided");
     model.put("canonicalUrl", page.url(baseUrl));
   }
 }

@@ -8,16 +8,20 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 /** Signals a failure to generate the site; the message names the offending page or path. */
 public class SiteGenerationException extends RuntimeException {
 
   private static final long serialVersionUID = 6313441130409415870L;
 
   public SiteGenerationException(final String message) {
-    super(message);
+    super(requireNonNull(message, "Exception message is not provided"));
   }
 
   public SiteGenerationException(final String message, final Throwable cause) {
-    super(message, cause);
+    super(
+        requireNonNull(message, "Exception message is not provided"),
+        requireNonNull(cause, "Exception cause is not provided"));
   }
 }

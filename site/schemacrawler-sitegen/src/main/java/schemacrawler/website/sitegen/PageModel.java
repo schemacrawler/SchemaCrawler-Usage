@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.HashMap;
 import java.util.Map;
 import org.thymeleaf.context.Context;
@@ -18,6 +20,9 @@ public class PageModel {
   private final Map<String, Object> attributes = new HashMap<>();
 
   public PageModel(final String basePath, final String body, final String version) {
+    requireNonNull(basePath, "Page base path is not provided");
+    requireNonNull(body, "Page body is not provided");
+    requireNonNull(version, "Project version is not provided");
     put("basePath", basePath);
     put("body", body);
     put("version", version);
@@ -28,10 +33,13 @@ public class PageModel {
   }
 
   public Object get(final String name) {
+    requireNonNull(name, "Page model attribute name is not provided");
     return attributes.get(name);
   }
 
   public void put(final String name, final Object value) {
+    requireNonNull(name, "Page model attribute name is not provided");
+    requireNonNull(value, "No value provided for page model attribute <" + name + ">");
     attributes.put(name, value);
   }
 

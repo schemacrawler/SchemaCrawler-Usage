@@ -9,6 +9,7 @@
 package schemacrawler.website.sitegen;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.requireNonNull;
 
 import java.io.IOException;
 import java.io.Reader;
@@ -55,10 +56,12 @@ public class PageMetadata {
   private final Properties overrides;
 
   public PageMetadata(final Properties overrides) {
-    this.overrides = overrides;
+    this.overrides = requireNonNull(overrides, "Page metadata overrides are not provided");
   }
 
   public String title(final Page page, final String bodyHtml) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(bodyHtml, "Page body HTML is not provided");
     final String override = overrides.getProperty(page.slug() + ".title");
     if (override != null) {
       return override.strip();
@@ -71,6 +74,8 @@ public class PageMetadata {
   }
 
   public String description(final Page page, final String bodyHtml) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(bodyHtml, "Page body HTML is not provided");
     final String override = overrides.getProperty(page.slug() + ".description");
     if (override != null) {
       return override.strip();

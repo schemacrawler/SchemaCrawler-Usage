@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import com.vladsch.flexmark.ext.anchorlink.AnchorLinkExtension;
 import com.vladsch.flexmark.ext.autolink.AutolinkExtension;
 import com.vladsch.flexmark.ext.tables.TablesExtension;
@@ -48,6 +50,7 @@ public class FlexmarkMarkdownRenderer implements MarkdownRenderer {
 
   @Override
   public String render(final String markdown) {
+    requireNonNull(markdown, "Markdown is not provided");
     final Node document = parser.parse(markdown);
     return MarkdownLinkRewriter.rewrite(renderer.render(document));
   }

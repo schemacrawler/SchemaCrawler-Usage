@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import java.io.PrintStream;
 import java.nio.file.Path;
 import java.util.List;
@@ -48,6 +50,7 @@ public class SiteGenerator {
       String version) {}
 
   public static void main(final String[] args) {
+    requireNonNull(args, "Command-line arguments are not provided");
     System.exit(run(args, System.out, System.err));
   }
 

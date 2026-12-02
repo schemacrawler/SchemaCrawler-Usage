@@ -9,6 +9,7 @@
 package schemacrawler.website.sitegen;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.requireNonNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -22,6 +23,11 @@ import java.nio.file.Path;
  * @param source Location of the source file.
  */
 public record Page(String relativePath, Path source) {
+
+  public Page {
+    requireNonNull(relativePath, "Page relative path is not provided");
+    requireNonNull(source, "Page source path is not provided");
+  }
 
   private static final String MARKDOWN_EXTENSION = ".md";
 
@@ -42,6 +48,7 @@ public record Page(String relativePath, Path source) {
    * {@code .html}. The canonical URL and the sitemap both use this rule.
    */
   public String url(final String baseUrl) {
+    requireNonNull(baseUrl, "Base URL is not provided");
     final String base =
         baseUrl.endsWith("/") ? baseUrl.substring(0, baseUrl.length() - 1) : baseUrl;
     if (slug().equals("index")) {

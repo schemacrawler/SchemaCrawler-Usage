@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import org.thymeleaf.TemplateEngine;
@@ -30,7 +32,10 @@ public class LayoutRenderer {
 
   /** Uses {@code layout.html} from the given directory. */
   public LayoutRenderer(final Path layoutDirectory) {
-    this(new FileTemplateResolver(), layoutDirectory.toAbsolutePath() + "/");
+    this(
+        new FileTemplateResolver(),
+        requireNonNull(layoutDirectory, "Layout directory is not provided").toAbsolutePath()
+            + "/");
   }
 
   private LayoutRenderer(final AbstractConfigurableTemplateResolver resolver, final String prefix) {
@@ -44,6 +49,7 @@ public class LayoutRenderer {
   }
 
   public String render(final PageModel model) {
+    requireNonNull(model, "Page model is not provided");
     return engine.process(LAYOUT_TEMPLATE, model.toContext());
   }
 }

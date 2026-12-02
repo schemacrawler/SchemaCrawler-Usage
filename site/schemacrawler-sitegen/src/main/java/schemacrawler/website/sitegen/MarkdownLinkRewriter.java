@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -19,6 +21,7 @@ public final class MarkdownLinkRewriter {
       Pattern.compile("(href=\")(?!/)([^\":#]+)\\.md(#[^\"]*)?\"");
 
   public static String rewrite(final String html) {
+    requireNonNull(html, "HTML is not provided");
     final Matcher matcher = MARKDOWN_LINK.matcher(html);
     return matcher.replaceAll(
         result -> {

@@ -9,6 +9,7 @@
 package schemacrawler.website.sitegen;
 
 import static java.nio.charset.StandardCharsets.UTF_8;
+import static java.util.Objects.requireNonNull;
 
 import java.io.IOException;
 import java.nio.file.Files;
@@ -20,10 +21,12 @@ public class PageWriter {
   private final Path outputDirectory;
 
   public PageWriter(final Path outputDirectory) {
-    this.outputDirectory = outputDirectory;
+    this.outputDirectory = requireNonNull(outputDirectory, "Output directory is not provided");
   }
 
   public Path write(final Page page, final String html) {
+    requireNonNull(page, "Page is not provided");
+    requireNonNull(html, "Page HTML is not provided");
     final Path outputFile = outputDirectory.resolve(page.outputPath());
     try {
       Files.createDirectories(outputFile.getParent());

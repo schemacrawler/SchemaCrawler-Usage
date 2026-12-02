@@ -8,6 +8,8 @@
 
 package schemacrawler.website.sitegen;
 
+import static java.util.Objects.requireNonNull;
+
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -21,7 +23,8 @@ public class PageSource {
   private final Path sourceDirectory;
 
   public PageSource(final Path sourceDirectory) {
-    this.sourceDirectory = sourceDirectory;
+    this.sourceDirectory =
+        requireNonNull(sourceDirectory, "Markdown source directory is not provided");
   }
 
   public List<Page> discover() {
