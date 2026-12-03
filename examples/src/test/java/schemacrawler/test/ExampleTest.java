@@ -20,6 +20,7 @@ import com.example.CatalogSearcherExample;
 import com.example.ERModelExample;
 import com.example.ExecutableExample;
 import com.example.ResultSetExample;
+import com.example.VocabularyExample;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import org.junit.jupiter.api.Test;
@@ -76,5 +77,14 @@ public class ExampleTest {
     assertThat(outputOf(streams.err()), hasNoContent());
     assertThat(
         outputOf(streams.out()), hasSameContentAs(classpathResource("ResultSetExample.txt")));
+  }
+
+  @Test
+  public void vocabularyExample(final CapturedSystemStreams streams) throws Exception {
+    VocabularyExample.main(new String[0]);
+
+    assertThat(outputOf(streams.err()), hasNoContent());
+    assertThat(
+        outputOf(streams.out()), hasSameContentAs(classpathResource("VocabularyExample.txt")));
   }
 }

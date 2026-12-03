@@ -25,7 +25,7 @@ SchemaCrawler is a free database schema discovery and comprehension tool. Schema
 | Folder | What you will find |
 |---|---|
 | [docs](docs) | The SchemaCrawler documentation, in Markdown. This is also the source of the [SchemaCrawler website](https://www.schemacrawler.com/). |
-| [articles](articles) | Step-by-step articles on documenting, diagramming and diffing your database. |
+| [articles](articles) | Step-by-step articles on documenting, diagramming and diffing your database. These articles are also available on [dev.to](https://dev.to/sualeh). |
 | [examples](examples) | Java example code that uses the SchemaCrawler API. It is a Maven project, so you can build and run it. |
 | [docker-compose](docker-compose) | Docker Compose files to try SchemaCrawler against a range of databases. |
 | [logos](logos) | SchemaCrawler logos. |

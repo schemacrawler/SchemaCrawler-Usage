@@ -21,6 +21,7 @@
 - [Diagramming](https://www.schemacrawler.com/diagramming.html): Generate ER diagrams from any database
 - [Lint](https://www.schemacrawler.com/lint.html): Find schema design problems
 - [Importance](https://www.schemacrawler.com/importance.html): Rank tables and views by graph metrics
+- [Schema Vocabulary](https://www.schemacrawler.com/vocabulary.html): Rank the words used in object names, in any language
 - [Diff](https://www.schemacrawler.com/diff.html): Compare schemas and detect changes
 - [Implicit Associations](https://www.schemacrawler.com/implicit-associations.html): Find foreign keys that are not declared
 - [Offline Snapshots](https://www.schemacrawler.com/offline.html): Work with serialized catalog snapshots

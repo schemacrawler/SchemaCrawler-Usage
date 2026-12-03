@@ -16,7 +16,8 @@ import java.util.regex.Pattern;
 /** Rewrites relative links to Markdown files so that they point to the generated pages. */
 public final class MarkdownLinkRewriter {
 
-  // A relative href (no scheme, not protocol-relative) ending in .md, optionally with a fragment
+  // A relative href (no scheme, not protocol-relative) ending in .md, optionally
+  // with a fragment
   private static final Pattern MARKDOWN_LINK =
       Pattern.compile("(href=\")(?!/)([^\":#]+)\\.md(#[^\"]*)?\"");
 

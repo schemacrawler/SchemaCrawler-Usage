@@ -25,6 +25,10 @@ public class SitemapGenerator {
 
   static final String SITEMAP_FILE_NAME = "sitemap.xml";
 
+  private static String escape(final String text) {
+    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+  }
+
   private final String baseUrl;
 
   public SitemapGenerator(final String baseUrl) {
@@ -54,9 +58,5 @@ public class SitemapGenerator {
     }
     xml.append("</urlset>\n");
     return xml.toString();
-  }
-
-  private static String escape(final String text) {
-    return text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
   }
 }

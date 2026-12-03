@@ -34,8 +34,7 @@ public class LayoutRenderer {
   public LayoutRenderer(final Path layoutDirectory) {
     this(
         new FileTemplateResolver(),
-        requireNonNull(layoutDirectory, "Layout directory is not provided").toAbsolutePath()
-            + "/");
+        requireNonNull(layoutDirectory, "Layout directory is not provided").toAbsolutePath() + "/");
   }
 
   private LayoutRenderer(final AbstractConfigurableTemplateResolver resolver, final String prefix) {

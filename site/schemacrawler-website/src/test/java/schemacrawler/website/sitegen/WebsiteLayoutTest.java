@@ -79,14 +79,38 @@ public class WebsiteLayoutTest {
       assertThat(
           relativePath,
           html,
-          containsString("sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"));
+          containsString(
+              "sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"));
       assertThat(
           relativePath, html, containsString("bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"));
       assertThat(
           relativePath,
           html,
-          containsString("sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"));
+          containsString(
+              "sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"));
       assertThat(relativePath, html, not(containsString("bootstrap@5.3.7")));
+    }
+  }
+
+  @Test
+  public void searchBoxIsInItsOwnRowBelowTheJumbotron() throws IOException {
+    for (final String relativePath : new String[] {"index.html", "examples/demo.html"}) {
+      final String html = page(relativePath);
+      final int jumbotron =
+          html.indexOf("Free database schema discovery and comprehension tool</p>");
+      final int search = html.indexOf("<div id=\"search\"");
+      assertThat("Search is after the navigation", search, greaterThan(html.indexOf("</nav>")));
+      assertThat("Search is after the jumbotron", search, greaterThan(jumbotron));
+      assertThat("Search is in the header", search, lessThan(html.indexOf("</header>")));
+      assertThat(
+          "Search is right-aligned in its own row",
+          html.substring(jumbotron, search),
+          containsString("row g-0 justify-content-end"));
+      assertThat(html, containsString("resetStyles: false"));
+      assertThat(
+          "No gutter, so the right edge lines up with the jumbotron",
+          html.substring(jumbotron, search),
+          not(containsString("container-fluid mb-3")));
     }
   }
 
@@ -96,8 +120,7 @@ public class WebsiteLayoutTest {
       final String html = page(relativePath);
       final int body = html.indexOf("data-pagefind-body");
       assertThat(relativePath, body, greaterThan(0));
-      assertThat(
-          "Only one region is marked", html.indexOf("data-pagefind-body", body + 1), is(-1));
+      assertThat("Only one region is marked", html.indexOf("data-pagefind-body", body + 1), is(-1));
       assertThat("Navigation is before the region", html.indexOf("</nav>"), lessThan(body));
       assertThat("Footer is after the region", html.indexOf("<footer"), greaterThan(body));
     }

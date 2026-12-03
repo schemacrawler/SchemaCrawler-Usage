@@ -7,3 +7,5 @@ SchemaCrawler AI MCP Server leverages this protocol to provide advanced database
 ## Using the SchemaCrawler AI MCP Server
 
 Refer to [schemacrawler/SchemaCrawler-AI-MCP-Server-Usage](https://github.com/schemacrawler/SchemaCrawler-AI-MCP-Server-Usage).
+
+For the tools and resources the server provides, with their parameters, see the [tools and resources reference](https://github.com/schemacrawler/SchemaCrawler-AI-MCP-Server-Usage/blob/main/docs/tools.md).
