@@ -8,14 +8,7 @@ The vocabulary is a compact summary of what a database is about. The [SchemaCraw
 
 ## How the Vocabulary Is Built
 
-SchemaCrawler reads the names of tables and views, columns, triggers, routines, routine parameters, constraints, indexes, sequences and synonyms. It does not use the names of schemas. It then builds the vocabulary in these steps:
-
-- **Split names into words.** A name is split into segments at underscores, hyphens, spaces, camelCase boundaries and acronym boundaries. Each word is a run of letters, lowercased. Digits and punctuation separate words and are discarded, and words shorter than four characters are dropped. So `customer_order` and `shippingAddressLine` give `customer`, `order`, `shipping`, `address` and `line`.
-- **Treat singular and plural as one word.** `order` and `orders` count as a single term. The word that is shown is the plural when a plural is written in a name, and the singular otherwise.
-- **Keep words that appear in longer names.** A word that only ever appears as a whole one-word name is dropped, because it says little about how the schema is organized.
-- **Drop naming prefixes.** A word that starts a large share of the names of one kind of object, such as a table prefix used by every table, is dropped.
-- **Drop generic column words.** A word that is in the column names of many tables, but is never in a table or routine name, is dropped. Words such as `created` and `modified` are typical examples.
-- **Rank by distinct objects.** Each remaining word is ranked by the number of distinct tables and views, routines, sequences and synonyms that use it, with ties broken alphabetically. Rare words are dropped.
+SchemaCrawler reads the names of tables and views, columns, triggers, routines, routine parameters, constraints, indexes, sequences and synonyms. It does not use the names of schemas. It then builds the vocabulary by splitting names into words at underscores, hyphens, spaces, camelCase boundaries and acronym boundaries. Each word is a run of letters, lowercased. Singular and plural forms are treated as one word. Then, we drop naming prefixes and generic column words. Rare words are dropped, and finally, the vocabulary is ranked by distinct objects.
 
 ## When the Vocabulary Is Trusted
 
