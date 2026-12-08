@@ -4,7 +4,7 @@ The "schemacrawler-website" module builds the website at https://www.schemacrawl
 
 ## Build the site
 
-From the `site` directory, build the site into `schemacrawler-website/target/_website`.
+From the `docs-builder` directory, build the site into `schemacrawler-website/target/_website`.
 
 ```
 mvn clean test
@@ -12,7 +12,7 @@ mvn clean test
 
 ## Build the search index and try search locally
 
-Search uses [Pagefind](https://pagefind.app), which indexes the generated HTML. It is not part of the Maven build, so the search box stays empty until you build the index, and `mvn clean` deletes the index. You need Node.js (for `npx`) only when you want to try search. Run it from the `site` directory after the site is built, with the same pinned version that the `publish-website.yml` workflow uses.
+Search uses [Pagefind](https://pagefind.app), which indexes the generated HTML. It is not part of the Maven build, so the search box stays empty until you build the index, and `mvn clean` deletes the index. You need Node.js (for `npx`) only when you want to try search. Run it from the `docs-builder` directory after the site is built, with the same pinned version that the `publish-website.yml` workflow uses.
 
 ```
 npx --yes pagefind@1.6.0 --site ./schemacrawler-website/target/_website --output-subdir _pagefind
