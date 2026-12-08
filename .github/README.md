@@ -29,4 +29,4 @@ SchemaCrawler is a free database schema discovery and comprehension tool. Schema
 | [examples](examples) | Java example code that uses the SchemaCrawler API. It is a Maven project, so you can build and run it. |
 | [docker-compose](docker-compose) | Docker Compose files to try SchemaCrawler against a range of databases. |
 | [logos](logos) | SchemaCrawler logos. |
-| [site](site) | For contributors: the Maven modules that build the website from `docs`. |
+| [docs-builder](docs-builder) | For contributors: the Maven modules that build the website from `docs`. |

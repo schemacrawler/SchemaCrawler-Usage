@@ -3,7 +3,7 @@
 
 Build check (exit 1 on any problem; each message names the page):
 
-    check_site.py --root site/schemacrawler-website/target/_website
+    check_site.py --root docs-builder/schemacrawler-website/target/_website
 
 Post-deployment smoke test (exit 1 if any URL is not served):
 
