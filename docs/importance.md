@@ -136,3 +136,58 @@ If no filter is specified, all tables and views are included.
 ```
 
 The top-level report payload groups domain `clusters` and ranked `tables` into a single object, so full domain structure and table rankings are available in one operation.
+
+### Terms used by each table
+
+When the [schema vocabulary](vocabulary.md) of the database is trusted, each entry in `tables` also has a `terms` list. It holds the terms that the table uses, which are the words in the name of the table, and in the names of its columns, indexes, constraints and triggers. The terms are in the same rank order as the vocabulary, so the most widely used words come first, and the list has at most 10 terms. Each term has the `word` to show, its singular `stem`, and the number of objects in the whole database that use it (`object_count`).
+
+The `terms` list is left out when the vocabulary is not trusted, as it is for a small schema such as the sample database above, and when a table has no terms. The same `terms` entries appear in the `table_importance` result of the [SchemaCrawler AI MCP Server](mcpserver.md). The excerpt below is from a schema whose vocabulary is trusted, with the importance details of the table left out:
+
+```json
+{
+  "table_full_name" : "address_record",
+  "table_importance" : { ... },
+  "terms" : [ {
+    "word" : "record",
+    "stem" : "record",
+    "object_count" : 12
+  }, {
+    "word" : "address",
+    "stem" : "address",
+    "object_count" : 3
+  }, {
+    "word" : "supplier",
+    "stem" : "supplier",
+    "object_count" : 3
+  }, {
+    "word" : "warehouse",
+    "stem" : "warehouse",
+    "object_count" : 3
+  } ]
+}
+```
+
+### Terms used by each cluster
+
+When the [schema vocabulary](vocabulary.md) is trusted, each entry in `clusters` also has a `terms` list, which summarizes the domain that the cluster covers. It holds the terms used by the member tables and views of the cluster. Each term has the `word` to show, and the `count` of members of the cluster that use it. A term is counted once for each member, however many columns, indexes or constraints of the member use it. The terms are ranked by `count`, with the most used first, and ties are broken by the rank of the term in the vocabulary. The list has at most 10 terms, and a term used by a single member is still listed.
+
+The counts cover all the members of the cluster, even when `--max-cluster-size` shortens the list of member names, and even when the `table-filter` matches only one member of the cluster. Note that `count` for a cluster is a number of members, whereas the number for a table term, in the `table_importance` result and in the AI tools, is the number of objects in the whole database that use the word. The `terms` list is left out when the vocabulary is not trusted, as it is for the small sample database above, and when no member uses a term. The same `terms` entries appear in the cluster detection tool of the [SchemaCrawler AI MCP Server](mcpserver.md). The excerpt below is from a schema whose vocabulary is trusted:
+
+```json
+{
+  "id" : "7c1f6c0e-5a38-3f0e-9a61-0d2d6a3b1b42",
+  "anchor_table_full_name" : "orders",
+  "total_cluster_size" : 4,
+  "member_table_full_names" : [ "orders", "order_items", "invoices", "shipments" ],
+  "terms" : [ {
+    "word" : "order",
+    "count" : 3
+  }, {
+    "word" : "invoice",
+    "count" : 2
+  }, {
+    "word" : "shipment",
+    "count" : 1
+  } ]
+}
+```
