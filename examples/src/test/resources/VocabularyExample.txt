@@ -2,3 +2,9 @@ vocabulary
 - trusted: false
 - terms
   - table (from 5 objects)
+- tables
+  - TABLE1_PK: table
+  - TABLE2_PK: table
+  - TABLE4_UNIQUE: table
+  - TABLE3_FK: table
+  - TABLE5_FK: table

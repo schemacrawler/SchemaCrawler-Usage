@@ -2,6 +2,15 @@
 
 SchemaCrawler release notes.
 
+<a name="v18.0.5"></a>
+## Release v18.0.5 - 2026-12-06
+
+- Infer implicit associations for camelCase, PascalCase, spaced, and hyphenated table and column names, including non-ASCII letters, in the same way as for snake_case names
+- Add `CatalogVocabularyAnalyzer`, `Vocabulary`, `VocabularyTerm` and `NameTokenizer` in `schemacrawler.vocabulary`, in the `schemacrawler-importance` module, to build a ranked vocabulary of the words used in the names of a catalog's schemas, tables, columns, triggers, routines, parameters, constraints, indexes, sequences and synonyms
+- Treat full-width and half-width spellings of a word as one word in the vocabulary
+- Build the vocabulary once, with the importance model, and make it available from `ImportanceModel.getVocabulary()`
+- Rewrite `Inflection.singularize` as `us.fatehi.inflection.Singularizer.singularize`, without regular expressions; the result is always in lowercase
+
 
 <a name="v18.0.4"></a>
 ## Release v18.0.4 - 2026-11-23
@@ -10,18 +19,6 @@ SchemaCrawler release notes.
 - Rename `DatabaseConnectionSource::setFirstConnectionInitializer()` to `withConnectionInitializer()`; retain the old method as deprecated for removal
 - Add a source-retention `LoggerMarker` annotation for logging classes
 - Update dependencies
-
-
-<a name="v18.0.5"></a>
-## Release v18.0.5 - 2026-11-24
-
-- Infer implicit associations for camelCase, PascalCase, spaced, and hyphenated table and column names, including non-ASCII letters, in the same way as for snake_case names
-- Match a plural column name such as `BOOKS_ID` only to the table with that exact plural name; snake_case and ALL-CAPS results are otherwise unchanged, except that repeated, leading, or trailing underscores in names are now ignored
-- Make `Utility.toSnakeCase` and `toKebabCase` split words at case boundaries for letters of any script; results for ASCII text are unchanged
-- Make `Utility.toSnakeCase` and `toKebabCase` treat any Unicode space separator, such as the ideographic space, as a word boundary; this also applies to implicit association match keys
-- Add `CatalogVocabularyAnalyzer`, `Vocabulary`, `VocabularyTerm` and `NameTokenizer` in `schemacrawler.vocabulary`, in the `schemacrawler-importance` module, to build a ranked vocabulary of the words used in the names of a catalog's schemas, tables, columns, triggers, routines, parameters, constraints, indexes, sequences and synonyms, with no dictionary or language model; the vocabulary reports whether it is trustworthy, and is empty when it is not
-- Treat full-width and half-width spellings of a word as one word in the vocabulary
-- Improve `Inflection.singularize` so that singular words ending in `s`, such as `status`, `address` and `alias`, are not shortened
 
 
 <a name="v18.0.3"></a>
