@@ -2,6 +2,16 @@
 
 SchemaCrawler release notes.
 
+<a name="v18.1.0"></a>
+## Release v18.1.0 - 2026-12-14
+
+- Add `schemacrawler.utility.identity`, with `ObjectId` records that identify database objects, and `ObjectIds` to create them; `ObjectId.toUri()` gives the `catalog://` URI of a database object
+- Remove `MetaDataUtility.getDatabaseObjectUri(DatabaseObject)`; use `ObjectIds.of(databaseObject)` and `ObjectId.toUri()` instead
+- Add the `schemacrawler-shacl` module and the `shacl` command, which writes SHACL shapes for the catalog as Turtle (the default), N-Triples, RDF/XML, JSON-LD, RDF/JSON, TriG or N-Quads, using Apache Jena 6. The shapes use the IRIs of the W3C Direct Mapping, so that they can be used to validate RDF extracted from the database; see [SHACL shapes](shacl.html)
+- Build SchemaCrawler with JDK 25. The module jars still contain Java 17 bytecode, so every command other than `shacl` still runs on Java 17 or later
+- Bundle a Java 25 runtime in the Linux and Windows installers, and use Java 25 in the Homebrew formula, the Chocolatey package and the SDKMAN release
+
+
 <a name="v18.0.5"></a>
 ## Release v18.0.5 - 2026-12-06
 

@@ -72,6 +72,8 @@ not part of the SchemaCrawler download.
 
 SchemaCrawler can also generate structured database documentation in [Google OKF v0.3 format](https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff55992be21507e97004286789126f88c/SPEC.md)
 using [SchemaCrawler Scribe](https://www.schemacrawler.com/scribe.html).
+It can also describe your database as [SHACL](https://www.schemacrawler.com/shacl.html) shapes, using W3C Direct Mapping,
+so that RDF extracted from the database can be validated with standard tools.
 
 Explore the SchemaCrawler command-line with a [live online tutorial](https://killercoda.com/schemacrawler). 
 The tutorial works from within any browser with no software or plugins needed.

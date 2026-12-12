@@ -19,6 +19,7 @@ import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import schemacrawler.test.utility.DatabaseTestUtility;
+import schemacrawler.shacl.command.ShaclOutputFormat;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.command.lint.options.LintReportOutputFormat;
 import schemacrawler.tools.command.serialize.options.SerializationFormat;
@@ -76,6 +77,16 @@ public class SiteSnapshotVariationsTest {
           outputFormat,
           snapshotsDirectory.resolve("snapshot." + extension));
     }
+  }
+
+  @Test
+  public void shaclExamples(final DatabaseConnectionInfo connectionInfo) throws Exception {
+    run(
+        connectionInfo,
+        "shacl",
+        null,
+        ShaclOutputFormat.turtle,
+        snapshotsDirectory.resolve("snapshot.ttl"));
   }
 
   @Test
