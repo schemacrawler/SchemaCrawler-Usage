@@ -11,7 +11,7 @@ serves for database documentation, and is designed to be
 [diff-ed](https://en.wikipedia.org/wiki/Diff) against other database
 schemas.
 
-For RDF tools, the `shacl` command writes your schema as [SHACL shapes in Turtle](snapshot-examples/snapshot.ttl), and in other RDF formats; see [SchemaCrawler SHACL](shacl.md).
+For RDF tools, the `rdf` command writes your schema as [SHACL shapes in Turtle](snapshot-examples/snapshot.ttl), and in other RDF formats; see [SchemaCrawler RDF](rdf.md).
 
 Use text or HTML output for readable, diffable schema snapshots. Use JSON or YAML when another tool needs structured metadata; these formats are version-specific and are not intended for diffs. For navigable Markdown documentation designed for people and AI tools, use [SchemaCrawler Scribe](scribe.md).
 

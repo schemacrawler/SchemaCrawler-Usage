@@ -18,8 +18,8 @@ import java.util.HashMap;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
+import schemacrawler.semantic.command.RdfOutputFormat;
 import schemacrawler.test.utility.DatabaseTestUtility;
-import schemacrawler.shacl.command.ShaclOutputFormat;
 import schemacrawler.test.utility.WithTestDatabase;
 import schemacrawler.tools.command.lint.options.LintReportOutputFormat;
 import schemacrawler.tools.command.serialize.options.SerializationFormat;
@@ -80,12 +80,12 @@ public class SiteSnapshotVariationsTest {
   }
 
   @Test
-  public void shaclExamples(final DatabaseConnectionInfo connectionInfo) throws Exception {
+  public void rdfExamples(final DatabaseConnectionInfo connectionInfo) throws Exception {
     run(
         connectionInfo,
-        "shacl",
+        "rdf",
         null,
-        ShaclOutputFormat.turtle,
+        RdfOutputFormat.turtle,
         snapshotsDirectory.resolve("snapshot.ttl"));
   }
 

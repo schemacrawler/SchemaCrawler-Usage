@@ -34,7 +34,7 @@ The output file will appear in your current working directory on the host.
 ### `tables.mustache`
 
 ```handlebars
-{{&catalog.crawlInfo}}
+{{&crawl_info.header}}
 
 {{#catalog.tables}}
 - {{&fullName}}

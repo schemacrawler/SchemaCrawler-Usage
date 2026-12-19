@@ -20,8 +20,8 @@ import schemacrawler.schemacrawler.SchemaCrawlerOptions;
 import schemacrawler.schemacrawler.SchemaCrawlerOptionsBuilder;
 import schemacrawler.schemacrawler.SchemaInfoLevelBuilder;
 import schemacrawler.tools.utility.SchemaCrawlerUtility;
-import schemacrawler.vocabulary.CatalogVocabularyAnalyzer;
 import schemacrawler.vocabulary.Vocabulary;
+import schemacrawler.vocabulary.VocabularyBuilder;
 import schemacrawler.vocabulary.VocabularyTerm;
 import us.fatehi.utility.datasource.DatabaseConnectionSource;
 import us.fatehi.utility.datasource.DatabaseConnectionSources;
@@ -56,7 +56,7 @@ public final class VocabularyExample {
     final Catalog catalog = SchemaCrawlerUtility.getCatalog(dataSource, options);
 
     // Build the vocabulary from the names of the objects in the catalog
-    final Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog);
+    final Vocabulary vocabulary = VocabularyBuilder.builder(catalog).build();
 
     // A vocabulary is only trusted when enough words survive the filters, and they cover enough of
     // the tables. The vocabulary always has its terms, so check that it is trusted before showing

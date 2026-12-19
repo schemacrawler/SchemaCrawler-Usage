@@ -19,7 +19,7 @@ A vocabulary is shown only when SchemaCrawler can trust it. It is trusted when e
 The vocabulary is built from a catalog that has already been loaded, using the `schemacrawler-importance` module. Once built, a vocabulary is immutable and serializable, and it holds only words and counts, with no reference to the catalog.
 
 ```java
-Vocabulary vocabulary = CatalogVocabularyAnalyzer.analyze(catalog);
+Vocabulary vocabulary = VocabularyBuilder.builder(catalog).build();
 
 if (vocabulary.isTrusted()) {
   List<VocabularyTerm> terms = vocabulary.terms();

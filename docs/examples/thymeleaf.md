@@ -46,7 +46,7 @@ The output file will appear in your current working directory on the host.
 
   <body>
 
-    <pre th:text="${catalog.crawlInfo}">SchemaCrawler Information</pre>
+    <pre th:text="${crawl_info.header()}">SchemaCrawler Information</pre>
 
     <span th:each="schema: ${catalog.schemas}">
       <h1 th:text="${schema.fullName}">Schema</h1>

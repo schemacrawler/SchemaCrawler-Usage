@@ -34,7 +34,7 @@ The output file will appear in your current working directory on the host.
 ### `tables.vm`
 
 ```velocity
-$catalog.crawlInfo
+$crawl_info.header()
 
 #foreach($schema in $catalog.schemas)
 SET SCHEMA $schema.fullName;
