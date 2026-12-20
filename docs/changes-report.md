@@ -3,13 +3,20 @@
 SchemaCrawler release notes.
 
 <a name="v18.1.0"></a>
-## Release v18.1.0 - 2026-12-14
+## Release v18.1.0 - 2026-12-20
 
 - Add `schemacrawler.utility.identity`, with `ObjectId` records that identify database objects, and `ObjectIds` to create them; `ObjectId.toUri()` gives the `catalog://` URI of a database object
 - Remove `MetaDataUtility.getDatabaseObjectUri(DatabaseObject)`; use `ObjectIds.of(databaseObject)` and `ObjectId.toUri()` instead
-- Add the `schemacrawler-shacl` module and the `shacl` command, which writes SHACL shapes for the catalog as Turtle (the default), N-Triples, RDF/XML, JSON-LD, RDF/JSON, TriG or N-Quads, using Apache Jena 6. The shapes use the IRIs of the W3C Direct Mapping, so that they can be used to validate RDF extracted from the database; see [SHACL shapes](shacl.html)
-- Build SchemaCrawler with JDK 25. The module jars still contain Java 17 bytecode, so every command other than `shacl` still runs on Java 17 or later
+- Add the `schemacrawler-semantic` module and the `rdf` command, which writes a semantic model of the catalog as RDF: an ontology header, a SKOS concept scheme of the object types, and SHACL shapes, which are chosen with `--facets`, as Turtle (the default), N-Triples, RDF/XML, JSON-LD, RDF/JSON, TriG or N-Quads, using Apache Jena 6. The shapes use the IRIs of the W3C Direct Mapping, so that they can be used to validate RDF extracted from the database; see [SchemaCrawler RDF](rdf.html)
+- Build SchemaCrawler with JDK 25. The module jars still contain Java 17 bytecode, so every command other than `rdf` still runs on Java 17 or later
 - Bundle a Java 25 runtime in the Linux and Windows installers, and use Java 25 in the Homebrew formula, the Chocolatey package and the SDKMAN release
+- Add a `Chapters` table with a composite foreign key to the BOOKS test database, and add composite foreign key tests for each supported database
+- Remove the SchemaSpy `derby` and `derbynet` database types from `schemacrawler-scribe`, and remove Apache Derby from the test database scripts; Apache Derby is still supported using a database URL
+- Deprecate `Column.getReferencedColumn()` for removal, since a column that is part of more than one foreign key references more than one column, and the method returns only the last one retrieved; use `MetaDataUtility.getImportedForeignKeys(Column)`, which returns the foreign keys of a column in foreign key name order, or `Table.getImportedForeignKeys()` with `ColumnReference`
+- Add `AbstractTextSupport.tableReferences(Column)` for templates and scripts, which returns every foreign key that a column is part of, and deprecate `tableReference(Column)`, which now returns the first of them
+- Generate a `FK` clause for each foreign key of a column in the QuickDBD template and script
+- Add a `foreign_keys_to` property to the column documents of `schemacrawler-ai`, for a column that references more than one column; `foreign_key_to` is unchanged and is the first referenced column
+- Make `Column.isPartOfForeignKey()` independent of `getReferencedColumn()`, and change the serialized form of `MutableColumn`, so serialized catalogs from earlier releases can no longer be read
 
 
 <a name="v18.0.5"></a>
@@ -286,7 +293,7 @@ SchemaCrawler release notes.
 
 <a name="v17.4.0"></a>
 ## Release 17.4.0 - 2026-01-16
-- Drop support for Apache Derby, since the project has been discontinued
+- Remove the Apache Derby database plugin, since the Apache Derby project has been discontinued; Apache Derby is still supported using a database URL
 - Infer 1..1 and 1..many cardinalities - fixes [issue #2237](https://github.com/schemacrawler/SchemaCrawler/issues/2237)
 - Add methods to identify table self-references
   - `Table::isSelfReferencing()`
