@@ -15,6 +15,7 @@
 - [AI MCP Server](https://www.schemacrawler.com/mcpserver.html): Give AI agents read-only database schema context
 - [Scribe](https://www.schemacrawler.com/scribe.html): Document a database as Markdown in Google OKF format
 - [RDF](https://www.schemacrawler.com/rdf.html): Describe a database as RDF, with SHACL shapes that use W3C Direct Mapping IRIs, to validate RDF data
+- [dbcatalog URN Namespace](https://www.schemacrawler.com/dbcatalog-urn.html): Draft URN syntax for naming database objects
 - [Security Considerations](https://www.schemacrawler.com/security-considerations.html): How SchemaCrawler handles credentials and data
 
 ## Features

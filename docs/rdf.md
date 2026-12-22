@@ -76,7 +76,7 @@ schemacrawler.sh \
 
 Names are encoded as the Direct Mapping specifies, so a table named `Celebrity Updates` becomes `Celebrity%20Updates`. Each schema is added to the base IRI, which keeps the IRIs of different schemas apart.
 
-Elements that are not part of the data, such as primary keys, unique constraints, CHECK constraints and triggers, are named with the same `catalog://` identifiers that [Scribe](scribe.md) uses, so the shapes can be joined to Scribe documentation.
+Elements that are not part of the data, such as primary keys, unique constraints, CHECK constraints and triggers, are named with the same `urn:dbcatalog:` identifiers that [Scribe](scribe.md) uses, so the shapes can be joined to Scribe documentation. Their syntax is defined by the draft [dbcatalog URN Namespace](dbcatalog-urn.md) specification.
 
 ## Choosing what to write
 
@@ -113,4 +113,5 @@ Each element also carries descriptive facts, such as its name, its full name, it
 
 - [SchemaCrawler Scribe](scribe.md)
 - [SchemaCrawler Output](output.md)
+- [dbcatalog URN Namespace](dbcatalog-urn.md)
 - [W3C Direct Mapping of Relational Data to RDF](https://www.w3.org/TR/rdb-direct-mapping/)
