@@ -154,24 +154,24 @@ The `--max-cluster-size=5` option only limits how many member tables are listed 
 
 ## Step 5: Read the schema vocabulary
 
-Names carry meaning even when constraints are missing. SchemaCrawler splits every table, column, index, constraint, trigger and routine name into words at underscores, case changes and digits, and counts how many objects use each word. It does this without a dictionary or a language model, so it works for any language.
+Names carry meaning even when constraints are missing. SchemaCrawler splits every table, column, index, constraint, trigger and routine name into words at underscores, case changes and digits, and counts how many objects use each word. Two words that sit next to each other in names, and almost always occur together, are also counted as one term, such as `business entity` or `postal code`. A pair has to be used by at least five objects. It does all this without a dictionary or a language model, so it works for any language.
 
-The vocabulary is part of the `importance` output. Each table and each cluster lists its most-used words with the number of objects that use each one. Words that say nothing about the domain are left out: generated names such as `not_null` and `pkey`, columns that the database engine adds such as `rowguid`, and class words from data-modeling standards such as `number`, `code`, `type`, `date` and `name`. For the `Sales.SalesTerritory` cluster:
+The vocabulary is part of the `importance` output. Each table and each cluster lists its most-used terms with the number of objects that use each one. A word that never occurs outside a pair is not listed on its own. Words that say nothing about the domain are also left out: generated names such as `not_null` and `pkey`, columns that the database engine adds such as `rowguid`, and class words from data-modeling standards such as `number`, `code`, `type`, `date` and `name`. They can still be part of a pair, such as `phone number` or `first name`. A pair that is only an audit column in many tables, such as `modified date`, is left out too. For the `Sales.SalesTerritory` cluster:
 
-| Word | Objects using it |
+| Term | Objects using it |
 |------|-----------------:|
-| business | 22 |
-| entity | 22 |
+| business entity | 22 |
 | addresses | 11 |
 | last | 10 |
 | title | 9 |
-| country | 8 |
-| region | 8 |
+| country region | 8 |
 | state | 8 |
-| first | 8 |
-| middle | 8 |
+| first name | 8 |
+| middle name | 8 |
+| state province | 8 |
+| person | 7 |
 
-Two things to read from this. First, `business` and `entity` appear together 22 times, which points to a `BusinessEntity` concept that the application treats as a root. Second, `title`, `first`, `middle` and `last` point to a person's name, and `country`, `region` and `state` to a place. The words are shown as written, so `addresses` is plural. Treat the list as a prompt for questions to ask, not as a glossary. A word on the class-word list is hidden even where it carries meaning, such as `number` in `account_number`, and the list is in English.
+Three things to read from this. First, `business entity` is used by 22 objects, which points to a `BusinessEntity` concept that the application treats as a root. Second, `title`, `first name`, `middle name` and `last` point to a person's name, and `country region` and `state province` to a place. Third, `state` is listed beside `state province` because some objects outside this pair use it. The words are shown as written, so `addresses` is plural. Treat the list as a prompt for questions to ask, not as a glossary. A class word is hidden on its own even where it carries meaning: `account_number` is in too few objects to make a pair, so only `account` can appear. The class-word list is in English.
 
 ## Do the same with your AI assistant
 

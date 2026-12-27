@@ -94,6 +94,8 @@ will need to use a database connection URL. See the
 for details. If you are using the URL version of the command-line, it may be a good idea to include the database name as one of
 the connection URL property (`databaseName`).
 
+Windows authentication also needs the Microsoft authentication library, `mssql-jdbc_auth-<version>.<architecture>.dll`, which SchemaCrawler does not include. Download the [Microsoft JDBC Driver for SQL Server](https://learn.microsoft.com/sql/connect/jdbc/download-microsoft-jdbc-driver-for-sql-server) with the same version as the `mssql-jdbc` file in the SchemaCrawler `lib` folder, and take the DLL from the `auth` folder of that download, for the architecture of your Java runtime, such as `x64`. Copy it to a folder that is on your Windows `PATH`.
+
 Typical command-line arguments for connecting to SQL Server with Windows authentication will look like:
 
 ```

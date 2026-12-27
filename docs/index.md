@@ -157,4 +157,5 @@ More code examples are at [Code Examples Using the SchemaCrawler API](code-examp
 SchemaCrawler is grateful to
 
 - [Adrien Sales](https://www.linkedin.com/in/adrien-sales) and [Benjamin König](https://github.com/bekoenig) for developing the ecosystem
+- [Kurt Cagle](https://www.linkedin.com/in/kurtcagle/) for [From Database to Triple Store with SHACL](https://ontologist.substack.com/p/from-database-to-triple-store-with) that inspired SchemaCrawler RDF support, and patient guidance and reviews
 - [<img src="https://resources.jetbrains.com/storage/products/company/brand/logos/jetbrains.svg" alt="JetBrains logo" height="20" style="vertical-align: middle;">](https://jb.gg/OpenSource) for providing tooling support

@@ -2,6 +2,28 @@
 
 SchemaCrawler release notes.
 
+<a name="v18.1.2"></a>
+## Release v18.2.0
+
+- Offer SchemaCrawler under the Eclipse Public License 2.0 or the GNU Lesser General Public License 3.0, and no longer under the GNU General Public License 3.0
+- Add the license texts and `THIRD-PARTY.md`, which lists the third-party libraries and their licenses, to the download
+- Remove the Microsoft SQL Server authentication library from the download; to use Windows authentication, [install it from Microsoft](database-support.html)
+- Allow free production use of the SchemaCrawler AI MCP Server for smaller organizations and individuals, and for six months for government organizations, universities and nonprofits
+- Lint and diagram offline catalog snapshots, including from the MCP server; snapshots from earlier releases need to be created again
+- Find empty tables from loaded row counts, which needs `--load-row-counts`, and report lint checks that could not run
+
+
+<a name="v18.1.1"></a>
+## Release v18.1.1
+
+- Identify database objects with `urn:dbcatalog` URNs in place of `catalog://` URIs, in Scribe and RDF output; see the [dbcatalog URN specification](dbcatalog-urn.md)
+- Add the `--database-scope` option to the `rdf` command, to say which database the identifiers belong to
+- Improve the SHACL shapes in the RDF output, including new shape names and allowed values for enumerated columns; see [SchemaCrawler RDF](rdf.html)
+- Show the procedures and functions that use a table on Scribe table pages
+- Use `ConceptualObjectType` for object types in the Java API; this is a breaking change for custom Scribe templates and code that uses `ObjectId` or object types, and lints serialized by earlier releases can no longer be read
+- Deprecate `LintObjectType`, and the simple object type classes and methods of `MetaDataUtility`
+
+
 <a name="v18.1.0"></a>
 ## Release v18.1.0 - 2026-12-20
 

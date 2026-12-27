@@ -2,6 +2,8 @@
 
 SchemaCrawler can describe your database as RDF, the standard format for linked data and knowledge graphs. The main part of the output is a set of [SHACL](https://www.w3.org/TR/shacl/) shapes, which say what data extracted from your database has to look like. Standard tools can read and enforce them, and no database connection is needed.
 
+> *NOTE:* SchemaCrawler RDF is experimental, and in the process of being finalized.
+
 ## Why use it
 
 A database schema is already a contract for the data: tables, columns, `NOT NULL`, primary keys, unique keys and foreign keys. SchemaCrawler turns that contract into a form that graph tools understand.
@@ -62,7 +64,7 @@ Formats that allow comments start with a short header that records the SchemaCra
 
 ## Base IRI
 
-Tables, columns and foreign keys are identified by IRIs that are built from a base IRI. Set it with `--base-iri`, to the same value that you use when you convert your data to RDF. The default is `https://example.org/db/`.
+Tables, and the predicates for columns and foreign keys, are identified by IRIs that are built from a base IRI. Set it with `--base-iri`, to the same value that you use when you convert your data to RDF. The default is `https://example.org/db/`.
 
 ```sh
 schemacrawler.sh \
@@ -76,7 +78,49 @@ schemacrawler.sh \
 
 Names are encoded as the Direct Mapping specifies, so a table named `Celebrity Updates` becomes `Celebrity%20Updates`. Each schema is added to the base IRI, which keeps the IRIs of different schemas apart.
 
-Elements that are not part of the data, such as primary keys, unique constraints, CHECK constraints and triggers, are named with the same `urn:dbcatalog:` identifiers that [Scribe](scribe.md) uses, so the shapes can be joined to Scribe documentation. Their syntax is defined by the draft [dbcatalog URN Namespace](dbcatalog-urn.md) specification.
+Check constraints, triggers and the columns of keys are named with the same `urn:dbcatalog:` identifiers that [Scribe](scribe.md) uses, so the shapes can be joined to Scribe documentation, as long as you do not set a [database scope](#database-scope). Their syntax is defined by the draft [dbcatalog URN Namespace](dbcatalog-urn.md) specification. The `dbcatalog` namespace is not yet registered, and these identifiers are provisional: they have the version `v0` until the registration review is complete, and may change.
+
+## Database scope
+
+The `urn:dbcatalog:` identifiers have the scope `*` by default, which makes them local: they do not say which database an object belongs to, so two databases can give their objects the same identifiers. SchemaCrawler logs a warning when it writes identifiers with this scope, and still writes the RDF. Set a scope with `--database-scope`, or with the configuration key `schemacrawler.rdf.database-scope`, to combine the RDF of several databases. The command-line option wins over the configuration key.
+
+```sh
+schemacrawler.sh \
+  --server=sqlite \
+  --database=sc.db \
+  --info-level=standard \
+  --command=rdf \
+  --database-scope=example.com/books \
+  --output-file=shapes.ttl
+```
+
+A column is then identified as `urn:dbcatalog:v0:example.com/books:column:...`. The scope is one of:
+
+| Form | Example |
+| --- | --- |
+| A domain that you control, and a name for the database | `example.com/books` |
+| A lower-case UUID that you generate once and keep with the database | `0b9f4c1e-6a2d-4f7b-9c31-5e8a2d4b7f10` |
+| The placeholder, which is the default | `*` |
+
+The domain has to be in lower case, and special characters in the name have to be percent-encoded, so `My Books` is written as `My%20Books`. Any other value is an error, and nothing is written. SchemaCrawler does not generate a scope, and does not check who owns it or whether another database uses it. The rules are in the [dbcatalog URN Namespace](dbcatalog-urn.md) specification.
+
+The scope changes only the `urn:dbcatalog:` identifiers, not the IRIs that are built from the [base IRI](#base-iri). [Scribe](scribe.md) has no scope option, so identifiers with a scope do not match those in Scribe output, and the two can no longer be joined on `sc:identifier`.
+
+## Shape IRIs
+
+The shape of a table has the table's IRI, which is also the class of its rows. Every other shape is named from the Direct Mapping IRI that it describes, with these examples from the test database:
+
+| Shape | Name |
+| --- | --- |
+| Column | `https://example.org/db/PUBLIC/BOOKS/BOOKS#shape:TITLE` |
+| Foreign key | `https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#shape:ref-BOOKID` |
+| Primary key, unique constraint or unique index | `https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#unique:BOOKID;AUTHORID` |
+
+Each shape points to its database object with `sc:identifier`, such as `urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE`. A key or foreign key with no name still has a shape name, but no identifier. A validation report names the shape in `sh:sourceShape`, and the predicate of your data in `sh:resultPath`, such as `https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE`. Earlier builds used other values for `sh:sourceShape`, and `sh:resultPath` has not changed, so it is the safer value to filter on.
+
+One limit comes from the Direct Mapping: a column named `ref-X`, in a table with a foreign key on `X`, has the same predicate as the foreign key, so the two become one shape.
+
+Shapes that were written with different base IRIs have different names, so their graphs can be combined. Runs with the same base IRI, such as two snapshots of one database, give their shapes the same names, so keep each in its own named graph. The nodes that are named by `urn:dbcatalog:` identifiers are shared between combined graphs unless each run has its own [database scope](#database-scope).
 
 ## Choosing what to write
 
@@ -85,7 +129,7 @@ The output has two parts, which you can write together or separately with `--fac
 | Facet | Writes |
 | --- | --- |
 | `concepts` | A glossary of the kinds of database object, such as table, view and foreign key, with a definition for each. It is the same for every database. |
-| `shapes` | The database itself, with its title and product, and the SHACL shapes of its schemas, tables, columns, keys, uniqueness constraints, CHECK constraints and triggers. |
+| `shapes` | The database itself, with its title and product, and the SHACL shapes of its schemas, tables, columns, keys, uniqueness constraints, check constraints and triggers. |
 
 ```sh
 schemacrawler.sh \
@@ -105,9 +149,27 @@ With `shapes` alone, the output still refers to the glossary terms by IRI, but d
 - **Columns**, with their datatype, and whether a value is required.
 - **Primary keys and unique keys**, as uniqueness rules.
 - **Foreign keys**, as links to the referenced table.
-- **CHECK constraints and triggers**, recorded as descriptions, since SHACL cannot enforce them.
+- **Check constraints and triggers**, recorded as descriptions, since SHACL cannot enforce them.
 
 Each element also carries descriptive facts, such as its name, its full name, its type and its position in a key, so the output is useful for exploring the schema as well as for validation.
+
+### Enumerated column values
+
+For MySQL and PostgreSQL enum columns, `--info-level=maximum` loads the declared values and writes them as an ordered `sh:in` list of string literals. Below maximum, enum values are not loaded, so no `sh:in` constraint is written.
+
+For example, with a MySQL column `mood ENUM('sad', 'ok', 'happy')`, use:
+
+```sh
+schemacrawler.sh \
+  --server=mysql \
+  --host=localhost \
+  --database=shop \
+  --info-level=maximum \
+  --command=rdf \
+  --output-file=shapes.ttl
+```
+
+Its property shape includes `sh:in ("sad" "ok" "happy")`.
 
 ## Also See
 
