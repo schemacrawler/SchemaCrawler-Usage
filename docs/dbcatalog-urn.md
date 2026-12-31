@@ -1,7 +1,7 @@
 # The `dbcatalog` URN Namespace
 
 **Status:** Draft for IANA community review. Not registered.  
-**Specification:** `v0` (provisional), draft 6, 2026-12-31  
+**Specification:** `v0` (provisional), draft 7, 2026-12-31  
 **Namespace identifier:** `dbcatalog` (registration pending)  
 **Public URL:** <https://www.schemacrawler.com/dbcatalog-urn.html>  
 **Registrant and change controller:** Sualeh Fatehi, [SchemaCrawler](https://www.schemacrawler.com/), <sualeh@hotmail.com>  
@@ -37,7 +37,7 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 | Metadata interface | The means by which a name is read, such as a system view or a driver |
 | Scope | The part of a URN that says which database the object belongs to |
 | Unavailable | Said of a name or a scope that a producer cannot use. A name is unavailable when the database does not support it; when the metadata interface does not report it, or reports an empty value or only white space; or when it does not distinguish the object, as with a routine specific name that is exactly the same as the routine name, including case. A scope is unavailable when none is assigned. A name that the database generated is not unavailable (section 4.1) |
-| Placeholder | A single asterisk, `*`, which stands for an unavailable scope, catalog name, schema name, routine specific name, or constraint, key or index name |
+| Placeholder | A single asterisk, `*`, which stands for an unavailable scope, catalog name, schema name or routine specific name |
 | Producer | Software that creates these URNs |
 | Consumer | Software that stores, compares or interprets them |
 
@@ -69,9 +69,9 @@ object = %s"catalog:" name
        / simple-type ":" schema-path "/" name
        / routine-type ":" schema-path "/" name "/" optional
        / table-child-type ":" schema-path "/" name "/" name
-       / key-type ":" schema-path "/" name "/" key-name
+       / key-type ":" schema-path "/" name "/" name
        / key-type %s":key_column:" schema-path
-         "/" name "/" key-name "/" name
+         "/" name "/" name "/" name
 schema-path = optional "/" optional
 simple-type = %s"table" / %s"sequence" / %s"synonym"
 routine-type = %s"procedure" / %s"function" / %s"routine"
@@ -79,7 +79,6 @@ table-child-type = %s"column" / %s"trigger"
 key-type = %s"primary_key" / %s"unique_key" / %s"foreign_key"
          / %s"check_constraint" / %s"table_constraint" / %s"index"
 optional = "*" / name
-key-name = "*" / name
 name = 1*(unreserved / pct-encoded)
 unreserved = ALPHA / DIGIT / "-" / "." / "_" / "~"
 pct-encoded = "%" HEXDIG HEXDIG
@@ -87,7 +86,7 @@ pct-encoded = "%" HEXDIG HEXDIG
 
 In a path, `/` separates names. Outside names, `:` separates the parts of the URN. Neither character ever appears unencoded inside a name.
 
-The grammar alone does not validate DNS or IDNA names, RFC 9562 UUIDs, or canonical name encoding. A canonical `name` is never literally `.` or `..`; section 5.3 gives their encodings. An asterisk is not a character of a `name`, so an unencoded `*` is always a placeholder, and a name `*` is written `%2A`. In the scope, `*` stands for an unavailable scope, and the identifier is not considered a URN (section 6). In the path, `*` stands for an unavailable catalog name, schema name, routine specific name, or constraint, key or index name. A producer SHOULD NOT create a URN for an object with a system-generated name (section 4.1). Path placeholders do not by themselves make a URN local. Percent triplets use uppercase hexadecimal.
+The grammar alone does not validate DNS or IDNA names, RFC 9562 UUIDs, or canonical name encoding. A canonical `name` is never literally `.` or `..`; section 5.3 gives their encodings. An asterisk is not a character of a `name`, so an unencoded `*` is always a placeholder, and a name `*` is written `%2A`. In the scope, `*` stands for an unavailable scope, and the identifier is not considered a URN (section 6). In the path, `*` stands for an unavailable catalog name, schema name or routine specific name. It MUST NOT stand for a constraint, key or index name. A producer SHOULD NOT create a URN for an object with a system-generated name (section 4.1). Path placeholders do not by themselves make a URN local. Percent triplets use uppercase hexadecimal.
 
 r-components, q-components and f-components (RFC 8141, section 2.3) have no meaning in this namespace. Producers MUST NOT add them.
 
@@ -142,9 +141,9 @@ A PostgreSQL connection sees only one database, so the scope names it. The catal
 
 A producer SHOULD use these segments, whatever its metadata interface reports. For a database that is not listed, a producer follows what the database supports.
 
-An object whose own name is unavailable has no URN, **except a schema**. So an index expression has none, and a catalog whose name is unavailable has no `catalog` URN. A schema whose name is unavailable has a `schema` URN, because it can hold objects. Its name is written as `*`, as in `schema:shop/*` or `schema:*/*`. The other exception is a constraint, key or index whose name is unavailable only because it does not distinguish the object, for which a producer MAY write `*`.
+An object whose own name is unavailable has no URN, **except a schema**. So an index expression has none, and a catalog whose name is unavailable has no `catalog` URN. A schema whose name is unavailable has a `schema` URN, because it can hold objects. Its name is written as `*`, as in `schema:shop/*` or `schema:*/*`.
 
-A producer SHOULD NOT create a URN for an object whose name is known to have been generated by the database. This applies to any object type, including schemas, and includes automatically named constraints and indexes. A producer SHOULD NOT create a key-column membership URN if its path would use a generated key or index name. A producer MUST NOT write `*` as a substitute for a system-generated name.
+A producer SHOULD NOT create a URN for an object whose name is known to have been generated by the database. This applies to any object type, including schemas, and includes automatically named constraints and indexes. A producer SHOULD NOT create a key-column membership URN if its path would use a generated key or index name. A producer MUST NOT write `*` for a constraint, key or index name.
 
 ### 4.2 Relationship to ISO/IEC 9075
 
@@ -232,12 +231,11 @@ Such a **local identifier** is written with the syntax of this document, but it 
 Only a `*` in the scope makes an identifier local. In a path, `*` has a different, legitimate use, and does **not** make an identifier local. It stands for an unavailable:
 
 - catalog name or schema name (section 4.1);
-- routine specific name (section 4);
-- constraint, key or index name (section 4.1).
+- routine specific name (section 4).
 
 | Identifier | Local? |
 | --- | --- |
-| `urn:dbcatalog:v0:example.com/books:index:*/PUBLIC/BOOKS/*` | No. The scope is given |
+| `urn:dbcatalog:v0:example.com/books:table:*/PUBLIC/BOOKS` | No. The scope is given |
 | `urn:dbcatalog:v0:*:table:shop/dbo/books` | Yes. The scope is `*`, so it is not a URN |
 
 A name that really is `*` is written `%2A`, so it is never read as a placeholder.
@@ -267,7 +265,6 @@ A producer MUST NOT assign a scope and path to an object other than the one that
 Limits:
 
 - Producers SHOULD NOT create URNs for objects with system-generated names (section 4.1), since those names can change when a database is rebuilt.
-- When `*` stands for an unavailable constraint, key or index name, distinct objects may receive the same URN.
 - Distinct database objects that have the same type and names in the same scope receive the same URN. This can happen to overloaded routines when the metadata interface does not give enough information to tell them apart.
 - A key column URN identifies the membership of a named column in a named key or index, not an ordinal position, repeated occurrences or the referenced column. For example, in a foreign key `(a, a)` that references `(x, y)`, both memberships have the URN of column `a` in that key, so the pairing with `x` and `y` is not recorded.
 - A producer that cannot determine the kind of a constraint or routine writes `table_constraint` or `routine`. The same object can then have a different URN from a better-informed producer. A producer SHOULD use the specific type whenever it can determine it.
