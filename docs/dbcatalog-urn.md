@@ -1,7 +1,7 @@
 # The `dbcatalog` URN Namespace
 
 **Status:** Draft for IANA community review. Not registered.  
-**Specification:** `v0` (provisional), draft 5, 2026-12-25  
+**Specification:** `v0` (provisional), draft 6, 2026-12-31  
 **Namespace identifier:** `dbcatalog` (registration pending)  
 **Public URL:** <https://www.schemacrawler.com/dbcatalog-urn.html>  
 **Registrant and change controller:** Sualeh Fatehi, [SchemaCrawler](https://www.schemacrawler.com/), <sualeh@hotmail.com>  
@@ -36,8 +36,8 @@ The key words MUST, MUST NOT, SHOULD, SHOULD NOT and MAY are to be interpreted a
 | Stored name | The name of an object as the database catalog holds it, without quoting delimiters. In ISO/IEC 9075 terms, the value of the identifier, as the Information Schema (ISO/IEC 9075-11) shows it |
 | Metadata interface | The means by which a name is read, such as a system view or a driver |
 | Scope | The part of a URN that says which database the object belongs to |
-| Placeholder | A single asterisk, `*`; in scope it indicates local use, and in a path it may stand for catalog, schema, or routine-specific-name metadata the database does not support |
-| Unavailable | Unknown, unspecified, not supported by the database, empty, or only white space |
+| Unavailable | Said of a name or a scope that a producer cannot use. A name is unavailable when the database does not support it; when the metadata interface does not report it, or reports an empty value or only white space; or when it does not distinguish the object, as with a routine specific name that is exactly the same as the routine name, including case. A scope is unavailable when none is assigned. A name that the database generated is not unavailable (section 4.1) |
+| Placeholder | A single asterisk, `*`, which stands for an unavailable scope, catalog name, schema name, routine specific name, or constraint, key or index name |
 | Producer | Software that creates these URNs |
 | Consumer | Software that stores, compares or interprets them |
 
@@ -87,13 +87,13 @@ pct-encoded = "%" HEXDIG HEXDIG
 
 In a path, `/` separates names. Outside names, `:` separates the parts of the URN. Neither character ever appears unencoded inside a name.
 
-The grammar alone does not validate DNS or IDNA names, RFC 9562 UUIDs, or canonical name encoding. A canonical `name` is never literally `.` or `..`; section 5.3 gives their encodings. An asterisk is not a character of a `name`, so an unencoded `*` is always a placeholder, and a name `*` is written `%2A`. In the scope, `*` indicates local use. In the path, `*` is allowed for catalog or schema metadata the database does not support, when it does not support a distinguishing routine specific name, or for a non-distinguishing constraint or index name. A producer SHOULD NOT create a URN for an object with a system-generated name (section 4.1). Path placeholders do not by themselves make a URN local. Percent triplets use uppercase hexadecimal.
+The grammar alone does not validate DNS or IDNA names, RFC 9562 UUIDs, or canonical name encoding. A canonical `name` is never literally `.` or `..`; section 5.3 gives their encodings. An asterisk is not a character of a `name`, so an unencoded `*` is always a placeholder, and a name `*` is written `%2A`. In the scope, `*` stands for an unavailable scope, and the identifier is not considered a URN (section 6). In the path, `*` stands for an unavailable catalog name, schema name, routine specific name, or constraint, key or index name. A producer SHOULD NOT create a URN for an object with a system-generated name (section 4.1). Path placeholders do not by themselves make a URN local. Percent triplets use uppercase hexadecimal.
 
 r-components, q-components and f-components (RFC 8141, section 2.3) have no meaning in this namespace. Producers MUST NOT add them.
 
 ## 4. Object types and paths
 
-`C` is the catalog name and `S` the schema name. Either is `*` when the database does not support that metadata.
+`C` is the catalog name and `S` the schema name. Either is `*` when it is unavailable.
 
 | Type | Path | Names the |
 | --- | --- | --- |
@@ -120,13 +120,13 @@ Rules:
 1. Every path has the number of segments that its type shows. A producer MUST NOT leave out a segment.
 2. Views, materialized views and other table-like objects have the type `table`.
 3. Procedures and functions have separate types, because some databases allow one of each with the same name.
-4. The last segment of a routine path is the **specific name**, which distinguishes overloaded routines when the metadata interface provides one. It is written as `*` when the database does not support a distinguishing specific name, including when the reported specific name is exactly the same as the routine name, including case. Distinct overloaded routines of one kind and name, without a distinguishing specific name, receive the same URN.
+4. The last segment of a routine path is the **specific name**, which distinguishes overloaded routines when the metadata interface provides one. It is written as `*` when it is unavailable. Distinct overloaded routines of one kind and name, whose specific names are unavailable, receive the same URN.
 5. In a `key_column` type, the key type is that of the key's own URN. For a foreign key, the column is the referencing column. The position of a column within a key or index is metadata about its membership, and is not part of the URN.
 6. A foreign key reference, a view dependency and a similar link are relationships between URNs. They are not expressed in a path.
 
 ### 4.1 Catalogs and schemas by database
 
-A path keeps a catalog segment and a schema segment for every database. Where a database does not support one of them, its segment is `*`.
+A path keeps a catalog segment and a schema segment for every database. Where the catalog name or the schema name is unavailable, its segment is `*`.
 
 | Database | Catalogs | Schemas | Catalog segment | Schema segment |
 | --- | --- | --- | --- | --- |
@@ -138,13 +138,13 @@ A path keeps a catalog segment and a schema segment for every database. Where a 
 | SQLite | No | No | `*` | `*` |
 | H2, HyperSQL | Yes | Yes | Catalog | Schema |
 
-A PostgreSQL connection sees only one database, so the scope names it, and the catalog segment is `*`.
+A PostgreSQL connection sees only one database, so the scope names it. The catalog name is unavailable, and its segment is `*`.
 
 A producer SHOULD use these segments, whatever its metadata interface reports. For a database that is not listed, a producer follows what the database supports.
 
-An object whose own name is unavailable has no URN, **except a schema**. So an unnamed constraint and an index expression have none, and a catalog with no name has no `catalog` URN. A schema with no supported name has a `schema` URN, because it can hold objects. Its name is written as `*`, as in `schema:shop/*` or `schema:*/*`.
+An object whose own name is unavailable has no URN, **except a schema**. So an index expression has none, and a catalog whose name is unavailable has no `catalog` URN. A schema whose name is unavailable has a `schema` URN, because it can hold objects. Its name is written as `*`, as in `schema:shop/*` or `schema:*/*`. The other exception is a constraint, key or index whose name is unavailable only because it does not distinguish the object, for which a producer MAY write `*`.
 
-A producer SHOULD NOT create a URN for an object whose name is known to have been generated by the database. This applies to any object type, including schemas, and includes automatically named constraints and indexes. A producer SHOULD NOT create a key-column membership URN if its path would use a generated key or index name. A producer MAY write `*` for a constraint, key or index name only when the name is non-distinguishing, not as a substitute for a system-generated name.
+A producer SHOULD NOT create a URN for an object whose name is known to have been generated by the database. This applies to any object type, including schemas, and includes automatically named constraints and indexes. A producer SHOULD NOT create a key-column membership URN if its path would use a generated key or index name. A producer MUST NOT write `*` as a substitute for a system-generated name.
 
 ### 4.2 Relationship to ISO/IEC 9075
 
@@ -216,7 +216,7 @@ The scope says which **logical database** the object belongs to. It does not ide
 | --- | --- | --- |
 | Domain and database | `example.com/books` | The assigner controls the domain |
 | UUID | `0b9f4c1e-6a2d-4f7b-9c31-5e8a2d4b7f10` | No suitable domain |
-| Placeholder | `*` | Local use |
+| Placeholder | `*` | Unavailable scope, reserved for tools that need local scopes. The result is not considered a URN |
 
 - A domain MUST be a DNS name of at least two labels, in lower case, with internationalized labels as A-labels, and without a trailing dot. No label may start or end with a hyphen. The assigner MUST control the domain when assigning the scope.
 - The database part is chosen by the assigner and encoded as section 5 says. It need not be the catalog name.
@@ -225,18 +225,20 @@ The scope says which **logical database** the object belongs to. It does not ide
 - Copies of one logical database, such as test and production, MAY share a scope if the assigner intends their objects to have the same names. Where the database name is part of the path, copies share names only if their database names are the same.
 - A scope MUST NOT contain a password, a user name, or a connection string.
 
-A URN with the scope `*` is **local**. It is unique only within the description that contains it. It MUST NOT be presented as globally unique or persistent, and a consumer MUST NOT conclude that equal local URNs from different sources name the same object. Giving a database a scope later creates new URNs.
+> **Note:** An identifier with the scope `*` is **not considered a URN**. The value `*` is reserved for tools that need to use local scopes.
 
-Only a `*` in the scope makes a URN local. In a path, `*` has a different, legitimate use, and does **not** make a URN local. It stands for:
+Such a **local identifier** is written with the syntax of this document, but it is not a name in the `dbcatalog` namespace, and it makes no claim to the uniqueness or persistence of a URN. It is unique only within the description that contains it. It MUST NOT be presented as globally unique or persistent, and a consumer MUST NOT conclude that equal local identifiers from different sources name the same object. Giving a database a scope later creates its URNs, which differ from the local identifiers.
 
-- a catalog or schema that the database does not support, or a schema with no supported name (section 4.1);
-- a routine specific name that does not distinguish the routine (section 4);
-- a constraint or index name that is non-distinguishing (section 4.1).
+Only a `*` in the scope makes an identifier local. In a path, `*` has a different, legitimate use, and does **not** make an identifier local. It stands for an unavailable:
 
-| URN | Local? |
+- catalog name or schema name (section 4.1);
+- routine specific name (section 4);
+- constraint, key or index name (section 4.1).
+
+| Identifier | Local? |
 | --- | --- |
 | `urn:dbcatalog:v0:example.com/books:index:*/PUBLIC/BOOKS/*` | No. The scope is given |
-| `urn:dbcatalog:v0:*:table:shop/dbo/books` | Yes. The scope is `*` |
+| `urn:dbcatalog:v0:*:table:shop/dbo/books` | Yes. The scope is `*`, so it is not a URN |
 
 A name that really is `*` is written `%2A`, so it is never read as a placeholder.
 
@@ -265,13 +267,13 @@ A producer MUST NOT assign a scope and path to an object other than the one that
 Limits:
 
 - Producers SHOULD NOT create URNs for objects with system-generated names (section 4.1), since those names can change when a database is rebuilt.
-- When `*` replaces a non-distinguishing constraint or index name, distinct objects may receive the same URN.
+- When `*` stands for an unavailable constraint, key or index name, distinct objects may receive the same URN.
 - Distinct database objects that have the same type and names in the same scope receive the same URN. This can happen to overloaded routines when the metadata interface does not give enough information to tell them apart.
 - A key column URN identifies the membership of a named column in a named key or index, not an ordinal position, repeated occurrences or the referenced column. For example, in a foreign key `(a, a)` that references `(x, y)`, both memberships have the URN of column `a` in that key, so the pairing with `x` and `y` is not recorded.
 - A producer that cannot determine the kind of a constraint or routine writes `table_constraint` or `routine`. The same object can then have a different URN from a better-informed producer. A producer SHOULD use the specific type whenever it can determine it.
 - A routine inside a package is named by the routine name and specific name that the metadata interface reports. Package routines that report the same pair share a URN.
 - Producers SHOULD report known collisions in accompanying metadata, and MUST NOT invent names to hide them.
-- Local URNs carry no uniqueness guarantee (section 6).
+- Local identifiers are not URNs, and carry no uniqueness guarantee (section 6).
 - Generic URI software may decode `%2E` and `%2E%2E`, which changes the object named (section 5.3).
 - Tools that read through different metadata interfaces produce the same URN only if the interfaces report the same names, including which part is the catalog.
 
@@ -290,7 +292,7 @@ From `v1` on, new object types MAY be added by a revision of this document, if n
 
 ## 11. Resolution
 
-No resolution service is defined. A consumer resolves a URN, if it needs to, against metadata that it already holds. Resolution can fail when the database or object is unavailable, names have changed, or the metadata is ambiguous.
+No resolution service is defined. A consumer resolves a URN, if it needs to, against metadata that it already holds. Resolution can fail when the database cannot be reached, the object no longer exists, names have changed, or the metadata is ambiguous.
 
 ## 12. References
 
@@ -313,7 +315,7 @@ No resolution service is defined. A consumer resolves a URN, if it needs to, aga
 
 ## Appendix A. Examples (Informative)
 
-Which part a database reports as the catalog or the schema depends on the database and the metadata interface.
+Which part a database reports as the catalog or the schema depends on the database and the metadata interface. Examples with the scope `*` are local identifiers, not URNs (section 6).
 
 ### By database style
 
@@ -322,9 +324,9 @@ Which part a database reports as the catalog or the schema depends on the databa
 | Schema only (such as Oracle, PostgreSQL) | Table `BOOKS` in `LIBRARY` | `urn:dbcatalog:v0:example.com/books:table:*/LIBRARY/BOOKS` |
 | Catalog and schema (such as SQL Server) | Table `books` in `shop.dbo` | `urn:dbcatalog:v0:example.com/books:table:shop/dbo/books` |
 | Catalog only (such as MySQL) | Table `books` in `shop` | `urn:dbcatalog:v0:example.com/books:table:shop/*/books` |
-| Catalog only (such as MySQL) | Schema with no name | `urn:dbcatalog:v0:example.com/books:schema:shop/*` |
+| Catalog only (such as MySQL) | Schema whose name is unavailable | `urn:dbcatalog:v0:example.com/books:schema:shop/*` |
 | Neither (such as SQLite) | Table `books` | `urn:dbcatalog:v0:*:table:*/*/books` |
-| Neither (such as SQLite) | Schema with no name | `urn:dbcatalog:v0:*:schema:*/*` |
+| Neither (such as SQLite) | Schema whose name is unavailable | `urn:dbcatalog:v0:*:schema:*/*` |
 
 ### By object type
 
@@ -343,7 +345,7 @@ For a database with the scope `example.com/books`, schema `PUBLIC` and no catalo
 | Index with a system-generated name | No URN |
 | Trigger | `trigger:*/PUBLIC/BOOKS/TRG_AUDIT` |
 | Function with a specific name | `function:*/PUBLIC/TOTAL/TOTAL_16423` |
-| Procedure without a specific name | `procedure:*/PUBLIC/TOTAL/*` |
+| Procedure whose specific name is unavailable | `procedure:*/PUBLIC/TOTAL/*` |
 | Sequence | `sequence:*/PUBLIC/BOOK_ID_SEQ` |
 
 ### Scopes and other forms

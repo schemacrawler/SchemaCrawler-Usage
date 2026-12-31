@@ -2,7 +2,7 @@
 
 SchemaCrawler release notes.
 
-<a name="v18.1.2"></a>
+<a name="v18.2.0"></a>
 ## Release v18.2.0
 
 - Offer SchemaCrawler under the Eclipse Public License 2.0 or the GNU Lesser General Public License 3.0, and no longer under the GNU General Public License 3.0
@@ -11,6 +11,8 @@ SchemaCrawler release notes.
 - Allow free production use of the SchemaCrawler AI MCP Server for smaller organizations and individuals, and for six months for government organizations, universities and nonprofits
 - Lint and diagram offline catalog snapshots, including from the MCP server; snapshots from earlier releases need to be created again
 - Find empty tables from loaded row counts, which needs `--load-row-counts`, and report lint checks that could not run
+- Publish the SchemaCrawler AI tools as the open-source `us.fatehi:schemacrawler-ai-tools` library, under the Eclipse Public License 2.0 or the GNU Lesser General Public License 3.0, and include it in the download; it replaces `schemacrawler-ai-core`, uses the Java module name `us.fatehi.schemacrawler.ai_tools`, and runs on Java 17
+- Require Java 25 to build and run the SchemaCrawler AI MCP Server
 
 
 <a name="v18.1.1"></a>

@@ -82,7 +82,7 @@ Check constraints, triggers and the columns of keys are named with the same `urn
 
 ## Database scope
 
-The `urn:dbcatalog:` identifiers have the scope `*` by default, which makes them local: they do not say which database an object belongs to, so two databases can give their objects the same identifiers. SchemaCrawler logs a warning when it writes identifiers with this scope, and still writes the RDF. Set a scope with `--database-scope`, or with the configuration key `schemacrawler.rdf.database-scope`, to combine the RDF of several databases. The command-line option wins over the configuration key.
+The `urn:dbcatalog:` identifiers have the scope `*` by default, which makes them local: they do not say which database an object belongs to, so two databases can give their objects the same identifiers. The [specification](dbcatalog-urn.md) does not consider these to be URNs. SchemaCrawler logs a warning when it writes identifiers with this scope, and still writes the RDF. Set a scope with `--database-scope`, or with the configuration key `schemacrawler.rdf.database-scope`, to combine the RDF of several databases. The command-line option wins over the configuration key.
 
 ```sh
 schemacrawler.sh \
@@ -108,15 +108,24 @@ The scope changes only the `urn:dbcatalog:` identifiers, not the IRIs that are b
 
 ## Shape IRIs
 
-The shape of a table has the table's IRI, which is also the class of its rows. Every other shape is named from the Direct Mapping IRI that it describes, with these examples from the test database:
+A column appears in the output under three IRIs, one for each thing that it names. These are for the column `TITLE` of the table `BOOKS` in the test database:
+
+| What it names | IRI |
+| --- | --- |
+| The predicate in your data (`sh:path`) | `https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE` |
+| The validation rule (the shape) | `https://example.org/db/PUBLIC/BOOKS/BOOKS#shape:TITLE` |
+| The column itself (`sc:identifier`) | `urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE` |
+
+The first two change with the [base IRI](#base-iri). The third does not, so with a [database scope](#database-scope) you can match the same column across shapes generated for test and production.
+
+The shape of a table has the table's IRI, which is also the class of its rows. Every other shape is named from the Direct Mapping IRI that it describes, as the column shape is:
 
 | Shape | Name |
 | --- | --- |
-| Column | `https://example.org/db/PUBLIC/BOOKS/BOOKS#shape:TITLE` |
 | Foreign key | `https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#shape:ref-BOOKID` |
 | Primary key, unique constraint or unique index | `https://example.org/db/PUBLIC/BOOKS/BOOKAUTHORS#unique:BOOKID;AUTHORID` |
 
-Each shape points to its database object with `sc:identifier`, such as `urn:dbcatalog:v0:*:column:PUBLIC/BOOKS/BOOKS/TITLE`. A key or foreign key with no name still has a shape name, but no identifier. A validation report names the shape in `sh:sourceShape`, and the predicate of your data in `sh:resultPath`, such as `https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE`. Earlier builds used other values for `sh:sourceShape`, and `sh:resultPath` has not changed, so it is the safer value to filter on.
+Each shape points to its database object with `sc:identifier`. A key or foreign key with no name, or with a name that the database generated, still has a shape name, but no identifier. A validation report names the shape in `sh:sourceShape`, and the predicate of your data in `sh:resultPath`, such as `https://example.org/db/PUBLIC/BOOKS/BOOKS#TITLE`. SchemaCrawler v18.1.0 used other values for `sh:sourceShape`, and `sh:resultPath` has not changed, so it is the safer value to filter on.
 
 One limit comes from the Direct Mapping: a column named `ref-X`, in a table with a foreign key on `X`, has the same predicate as the foreign key, so the two become one shape.
 
